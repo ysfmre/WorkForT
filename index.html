@@ -2,155 +2,222 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TOEFL çalışma panosu</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>WorkForT · TOEFL çalışma panosu</title>
+<meta name="theme-color" content="#f5f4f0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121417" media="(prefers-color-scheme: dark)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16100e);--ink:light-dark(#1b1714,#f4ede9);--mute:light-dark(#6b625c,#b4a8a1);--red:#e2412b;--redd:light-dark(#e2412b,#a92b1a);--sun:#ffd23f;--line:light-dark(#ece6e1,#33261f);--panel:light-dark(#faf7f4,#211813);--ok:light-dark(#1f7a4d,#5fd39b)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light dark;
+--bg:light-dark(#f5f4f0,#121417);--card:light-dark(#ffffff,#1a1d21);--sunk:light-dark(#efede8,#16191c);
+--ink:light-dark(#23262b,#e4e6e9);--mute:light-dark(#6d727a,#959ca6);--line:light-dark(#e6e3dc,#282c32);
+--acc:light-dark(#2f7a6b,#62c3aa);--onacc:light-dark(#ffffff,#0c1f1a);--accsoft:light-dark(#e4f1ec,#183330);
+--warm:light-dark(#b97b12,#e2b45e);--warmsoft:light-dark(#fbf2df,#33291a);--miss:light-dark(#c05a4d,#df7d70);
+--sh:light-dark(rgb(40 35 20/.06),rgb(0 0 0/.35));--r:16px}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:96px}
-h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.05;margin:0}
-a{color:inherit}
-button{font:inherit;cursor:pointer}
-.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:110px;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.02em;line-height:1.15}
+a{color:inherit}button{font:inherit;cursor:pointer;color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:max(4vw,16px)}
+.mute{color:var(--mute)}
+.eyebrow{margin:0 0 6px;font-size:13px;font-weight:600;color:var(--acc);letter-spacing:.02em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 1px 3px var(--sh);padding:20px 22px}
+.btn{min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);text-decoration:none;display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;white-space:nowrap;transition:background .15s,border-color .15s}
+.btn:hover{border-color:var(--mute)}
+.btn.go{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
+.btn.go:hover{filter:brightness(1.06)}
+.btn.big{min-height:48px;padding:0 20px;font-size:15px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+:focus-visible{outline:3px solid var(--warm);outline-offset:2px}
+.sec{margin-top:28px}
+.sec>h2{font-size:22px;margin-bottom:14px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.tb{display:flex;align-items:center;gap:12px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;flex:1}
+.logo{width:32px;height:32px;border-radius:9px;background:var(--acc);color:var(--onacc);display:grid;place-items:center;font-weight:700}
+.brand b{font-size:16px}
+.brand .mute{font-size:14px}
+@media(max-width:560px){.brand .mute{display:none}.navbar #goToday{display:none}}
+.acct{display:flex;align-items:center;gap:10px}
+#sync{font-size:13px;color:var(--mute);text-align:right;max-width:280px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:700px){#sync{display:none}}
+#avatar{width:32px;height:32px;border-radius:50%;display:none;object-fit:cover}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.4fr);gap:20px;align-items:stretch;margin-top:28px}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
+.hero h1{font-size:clamp(40px,6vw,64px)}
+.hero h1 span{color:var(--acc)}
+#greet{margin:0 0 10px;font-weight:500;color:var(--mute);font-size:15px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:520px){.stats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.stats .card:first-child{grid-column:1/-1}}
+.stat{padding:16px 18px;display:flex;flex-direction:column;justify-content:center}
+.stat b{display:block;font-size:32px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.stat span{font-size:13px;color:var(--mute)}
+.bar{height:6px;border-radius:6px;background:var(--sunk);overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:var(--acc);width:0;border-radius:6px;transition:width .4s}
+
+/* next */
+#nextCard{display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--accsoft);border-color:transparent;padding:24px 26px}
+#nextCard h2{font-size:clamp(20px,2.4vw,26px);max-width:640px}
+#nextCard p.mute{margin:6px 0 0}
+#nextCard .nxt{flex:1;min-width:260px}
+
+/* strip */
+.navbar{position:sticky;top:60px;z-index:15;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding-block:10px;margin-top:24px}
+.navbar .wrap{display:flex;gap:8px;align-items:center}
+.nb{min-width:44px;height:44px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:0 12px;font-weight:600}
+#strip{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;flex:1;padding:2px;scrollbar-width:none}
+#strip::-webkit-scrollbar{display:none}
+.d{flex:none;scroll-snap-align:center;width:50px;height:58px;border-radius:12px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;font-size:11px;line-height:1.1;padding:5px;color:var(--mute)}
+.d b{font-size:17px;color:var(--ink);font-weight:700}
+.d.cur{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.d.cur b{color:var(--bg)}
+.d.full{box-shadow:inset 0 -4px 0 var(--acc)}
+.d.part{box-shadow:inset 0 -4px 0 var(--warm)}
+.d.miss{box-shadow:inset 0 -4px 0 var(--miss)}
+.d.ev{border-color:var(--warm);border-style:dashed}
+
+/* day */
+.day{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:20px;margin-top:12px;align-items:start}
+@media(max-width:900px){.day{grid-template-columns:minmax(0,1fr)}}
+#dTitle{font-size:clamp(24px,3vw,32px)}
+#dMeta{color:var(--mute);margin:4px 0 0;font-size:14px}
+#dNote{background:var(--warmsoft);border-radius:12px;padding:12px 14px;margin:16px 0 0;font-weight:500;font-size:15px}
+#dNote:empty{display:none}
+.tiny{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:16px;padding:12px 14px;border-radius:12px;background:var(--sunk);font-size:14px;color:var(--mute)}
+.grp{margin-top:22px}
+.grp h3{font-size:15px;margin-bottom:4px;display:flex;justify-content:space-between;gap:8px;text-transform:none}
+.grp h3 small{font-weight:500;font-size:13px;color:var(--mute)}
+.t{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.t input{appearance:none;width:28px;height:28px;margin:8px;border:2px solid var(--line);border-radius:8px;display:grid;place-items:center;cursor:pointer;background:var(--card);transition:background .15s,border-color .15s}
+.t input:hover{border-color:var(--acc)}
+.t input:checked{background:var(--acc);border-color:var(--acc)}
+.t input:checked::after{content:"";width:7px;height:14px;border:solid var(--onacc);border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}
+.t.dn .tx{text-decoration:line-through;color:var(--mute)}
+.tx{font-size:15px;cursor:pointer}
+.tx small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+#done{display:none;margin-top:18px;background:var(--accsoft);color:var(--acc);border-radius:12px;padding:14px 16px;font-weight:600}
+aside{display:grid;gap:16px}
+aside h3{font-size:17px;margin-bottom:6px}
+#rep{width:100%;min-height:150px;font:15px/1.55 Inter,sans-serif;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--sunk);color:var(--ink);resize:vertical}
+#rep:focus{outline:none;border-color:var(--acc)}
+#repState{font-size:13px;color:var(--mute)}
+.note p{margin:0;font-size:14px;color:var(--mute)}
+.note b{color:var(--ink)}
+/* compat: old .why */
+.why{font-size:14px;color:var(--mute)}
+.why b{color:var(--ink)}
+
+/* milestones */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+.ms{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.ms:first-child{border-top:0}
+.ms b{font-weight:600}
+.ms.past{opacity:.45}
+.ms.next b{color:var(--acc)}
+.wk{display:grid;grid-template-columns:110px minmax(0,1fr) 44px;gap:10px;align-items:center;font-size:13px;margin:7px 0;color:var(--mute)}
+.wk .bar{margin:0}
+.rs{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.r{display:block;text-decoration:none;border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--card);transition:border-color .15s}
+a.r:hover{border-color:var(--acc)}
+.r b{display:block;font-weight:600;font-size:15px}
+.r span{color:var(--mute);font-size:13px}
+#claudeBox code{display:block;margin:8px 0;padding:10px 12px;border-radius:10px;background:var(--sunk);font-size:12px;word-break:break-all}
+
+/* timer */
+#timer{position:fixed;left:50%;transform:translateX(-50%);bottom:max(16px,env(safe-area-inset-bottom));z-index:30;width:min(720px,calc(100% - 24px));background:var(--ink);color:var(--bg);border-radius:18px;padding:12px 16px;display:none;box-shadow:0 10px 30px var(--sh)}
+#timer .wrap{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:0}
+#tClock{font-size:28px;font-weight:700;font-variant-numeric:tabular-nums}
+#tName{flex:1;font-size:14px;opacity:.85}
+#timer .btn{background:transparent;color:var(--bg);border-color:color-mix(in srgb,var(--bg) 40%,transparent)}
 </style>
 </head>
 <body>
 
-<style>
-#top{background:var(--redd);color:#fff}
-#top h1{font-size:clamp(32px,5vw,52px)}
-#top .sub{opacity:.9;margin-top:8px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:24px}
-.stat{background:rgb(0 0 0/.16);border-radius:14px;padding:14px 16px}
-.stat b{display:block;font:800 clamp(30px,4vw,44px)/1 Archivo,sans-serif}
-.stat span{font-size:14px;opacity:.92}
-.bar{height:10px;border-radius:9px;background:rgb(0 0 0/.22);overflow:hidden;margin-top:10px}
-.bar i{display:block;height:100%;background:var(--sun);width:0}
-#sync{font-size:13px;opacity:.85;margin-top:12px}
-</style>
-<header id="top" class="band"><div class="wrap">
-  <h1 id="head">27 Mart'a <span id="days">…</span> gün</h1>
-  <div class="sub">TOEFL iBT · 27 Mart 2027, 10:00, TAA İzmir &nbsp;·&nbsp; YDS · 28 Mart 2027</div>
-  <div class="stats">
-    <div class="stat"><b id="streak">0</b><span>günlük seri (çekirdek tamam)</span></div>
-    <div class="stat"><b id="todayPct">0%</b><span>bugünün görevleri</span><div class="bar"><i id="todayBar"></i></div></div>
-    <div class="stat"><b id="allPct">0%</b><span>bugüne kadarki tüm plan</span><div class="bar"><i id="allBar"></i></div></div>
-  </div>
-  <div class="row" style="margin-top:12px"><button class="btn" id="login" hidden style="background:#fff;color:#1b1714;border-color:#fff">Google ile giriş yap</button><span id="sync" style="margin:0">Bu cihazda kaydediliyor</span></div>
+<header class="top"><div class="wrap tb">
+  <div class="brand"><span class="logo">W</span><b>WorkForT</b><span class="mute">TOEFL · 27 Mart 2027</span></div>
+  <div class="acct"><span id="sync">Bu cihazda kaydediliyor</span><img id="avatar" alt=""><button class="btn" id="login" hidden>Google ile giriş</button></div>
 </div></header>
 
-<style>
-#nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-block:10px}
-#nav .wrap{display:flex;gap:8px;align-items:center}
-.nb{min-width:44px;height:44px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;padding:0 12px}
-#strip{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;flex:1;padding:2px}
-.d{flex:none;scroll-snap-align:center;width:52px;height:56px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);display:grid;place-items:center;font-size:12px;line-height:1.1;padding:4px}
-.d b{font:700 18px Archivo,sans-serif}
-.d.cur{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.d.full{box-shadow:inset 0 -5px 0 var(--ok)}
-.d.part{box-shadow:inset 0 -5px 0 var(--sun)}
-.d.miss{box-shadow:inset 0 -5px 0 var(--red)}
-.d.ev{outline:2px dashed var(--red);outline-offset:-4px}
-</style>
-<nav id="nav"><div class="wrap">
+<main class="wrap">
+  <section class="hero">
+    <div class="card" style="display:flex;flex-direction:column;justify-content:center">
+      <p id="greet"></p>
+      <h1><span id="days">…</span> gün kaldı</h1>
+      <p class="mute" style="margin:8px 0 0;font-size:14px">TOEFL iBT · 27 Mart 10:00 · TAA İzmir &nbsp;·&nbsp; YDS · 28 Mart</p>
+    </div>
+    <div class="stats">
+      <div class="card stat"><b id="streak">0</b><span>gün seri · çekirdek tamam</span></div>
+      <div class="card stat"><b id="todayPct">0%</b><span>bugün</span><div class="bar"><i id="todayBar"></i></div></div>
+      <div class="card stat"><b id="allPct">0%</b><span>plan geneli</span><div class="bar"><i id="allBar"></i></div></div>
+    </div>
+  </section>
+
+  <section class="sec"><div class="card" id="nextCard"></div></section>
+</main>
+
+<nav class="navbar"><div class="wrap">
   <button class="nb" id="prev" aria-label="Önceki gün">‹</button>
   <div id="strip" role="list"></div>
   <button class="nb" id="next" aria-label="Sonraki gün">›</button>
   <button class="nb" id="goToday">Bugün</button>
 </div></nav>
 
-<style>
-#day .wrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px}
-@media(max-width:860px){#day .wrap{grid-template-columns:minmax(0,1fr)}}
-#dTitle{font-size:clamp(28px,3.6vw,40px)}
-#dMeta{color:var(--mute);margin:6px 0 4px}
-#dNote{background:var(--sun);color:#1b1714;border-radius:12px;padding:12px 14px;margin:14px 0;font-weight:500}
-#dNote:empty{display:none}
-.grp{margin-top:20px}
-.grp h3{font-size:18px;margin-bottom:8px;display:flex;justify-content:space-between;gap:8px}
-.grp h3 small{font:500 14px Inter,sans-serif;color:var(--mute)}
-.t{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
-.t input{appearance:none;width:30px;height:30px;margin:7px;border:2px solid var(--mute);border-radius:8px;display:grid;place-items:center;cursor:pointer}
-.t input:checked{background:var(--ok);border-color:var(--ok)}
-.t input:checked::after{content:"";width:8px;height:15px;border:solid #fff;border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}
-.t.dn .tx{text-decoration:line-through;color:var(--mute)}
-.tx small{display:block;color:var(--mute);font-size:13px}
-.acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-.btn{min-height:40px;padding:0 12px;border-radius:9px;border:1px solid var(--line);background:var(--panel);color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;font-size:14px;font-weight:600;white-space:nowrap}
-.btn.go{background:var(--red);border-color:var(--red);color:#fff}
-#done{display:none;margin-top:18px;background:var(--ok);color:#fff;border-radius:12px;padding:14px 16px;font-weight:600}
-aside h3{font-size:20px;margin-bottom:8px}
-#rep{width:100%;min-height:150px;font:16px/1.5 Inter,sans-serif;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
-.row{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}
-#repState{font-size:13px;color:var(--mute)}
-.why{margin-top:24px;padding:16px;border-radius:12px;background:var(--panel);border:1px solid var(--line)}
-.why b{font-family:Archivo,sans-serif}
-</style>
-<main id="day" class="band"><div class="wrap">
-  <section>
-    <h2 id="dTitle">…</h2>
-    <div id="dMeta"></div>
-    <div id="dNote"></div>
-    <div class="why" style="margin-top:0;display:flex;gap:12px;align-items:center;flex-wrap:wrap"><button class="btn go" id="start10" style="min-height:48px;font-size:16px">Şimdi başla · 10 dk</button><span style="flex:1;min-width:200px;font-size:14px">Canın istemiyorsa sadece 10 dakika ilk görevi yap. 10 dakika sonra bırakmak serbest. Genelde devam edersin.</span></div>
-    <div id="tasks"></div>
-    <div id="done">Çekirdek tamam — zincir sağlam. Ek görevler bonus.</div>
+<div class="wrap">
+  <div class="day">
+    <section class="card">
+      <h2 id="dTitle">…</h2>
+      <div id="dMeta"></div>
+      <div id="dNote"></div>
+      <div class="tiny"><button class="btn go" id="start10">Şimdi başla · 10 dk</button><span style="flex:1;min-width:200px">Canın istemiyorsa sadece 10 dakika. Sonra bırakmak serbest.</span></div>
+      <div id="tasks"></div>
+      <div id="done">Çekirdek tamam — zincir sağlam. Ek görevler bonus.</div>
+    </section>
+    <aside>
+      <div class="card">
+        <h3>Akşam raporu</h3>
+        <p class="mute" style="margin:0 0 10px;font-size:14px">3–5 cümle, İngilizce: ne yaptın, ne zordu, ne öğrendin.</p>
+        <textarea id="rep" placeholder="Today I studied…"></textarea>
+        <div class="row" style="margin-top:10px"><button class="btn go" id="saveRep">Kaydet</button><button class="btn" id="copyRep">Kopyala</button><span id="repState"></span></div>
+      </div>
+      <div class="card note"><p><b>Kural:</b> Mükemmel gün aramıyoruz, boş gün istemiyoruz. Zor günde bile çekirdek: Anki + gramer + ilk görev + rapor.</p></div>
+      <div class="card note"><p id="quote"></p></div>
+    </aside>
+  </div>
+
+  <section class="sec two">
+    <div class="card"><h2 style="font-size:20px;margin-bottom:10px">Kilometre taşları</h2><div id="msList"></div></div>
+    <div class="card"><h2 style="font-size:20px;margin-bottom:10px">Haftalar</h2><div id="wkList"></div></div>
   </section>
-  <aside>
-    <h3>Akşam raporu</h3>
-    <p style="margin:0 0 8px;color:var(--mute);font-size:14px">3–5 cümle, İngilizce: ne yaptın, ne zordu, ne öğrendin. "Kopyala"ya bas, Claude sohbetine yapıştır.</p>
-    <textarea id="rep" placeholder="Today I studied…"></textarea>
-    <div class="row"><button class="btn go" id="saveRep">Raporu kaydet</button><button class="btn" id="copyRep">Kopyala</button><span id="repState"></span></div>
-    <div class="why"><b>Kural:</b> Mükemmel gün aramıyoruz, boş gün istemiyoruz. Zor bir günde bile çekirdeği bitir: Anki + gramer + ilk görev + rapor.</div>
-    <div class="why" id="quote"></div>
-  </aside>
-</div></main>
 
-<style>
-#miles{background:var(--panel);border-top:1px solid var(--line)}
-#miles h2,#res h2{font-size:clamp(26px,3vw,34px);margin-bottom:16px}
-.ms{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--line)}
-.ms b{font-family:Archivo,sans-serif}
-.ms.past{opacity:.5}
-.ms.next b{color:var(--red)}
-.wk{display:grid;grid-template-columns:90px minmax(0,1fr) 48px;gap:10px;align-items:center;font-size:14px;margin:6px 0}
-.wk .bar{margin:0;background:var(--line)}
-.wk .bar i{background:var(--ok)}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
-@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section id="miles" class="band"><div class="wrap two">
-  <div><h2>Kilometre taşları</h2><div id="msList"></div></div>
-  <div><h2>Haftalar</h2><div id="wkList"></div></div>
-</div></section>
+  <section class="sec">
+    <h2>Kaynaklar</h2>
+    <div class="rs" id="rsList"></div>
+  </section>
 
-<style>
-.rs{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
-.r{display:block;text-decoration:none;border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--bg)}
-.r b{font-family:Archivo,sans-serif;display:block}
-.r span{color:var(--mute);font-size:14px}
-</style>
-<section id="res" class="band"><div class="wrap">
-  <h2>Kaynaklar</h2>
-  <div class="rs" id="rsList"></div>
-  <h2 style="margin-top:32px">Yedek</h2>
-  <p style="color:var(--mute);max-width:640px;margin:0 0 12px">Google ile giriş yaptıysan PC ve tablet kendiliğinden eşitlenir. Bu düğmeler sadece yedek almak için: İndir ile dosyaya kaydedersin, Yükle ile birleştirirsin.</p>
-  <div class="row"><button class="btn go" id="exp">İlerlemeyi indir</button><label class="btn" for="imp" style="cursor:pointer">Yükle</label><input type="file" id="imp" accept=".json,application/json" hidden><span id="ioState" style="font-size:13px;color:var(--mute)"></span></div>
-</div></section>
+  <section class="sec two">
+    <div class="card" id="claudeBox">
+      <h2 style="font-size:20px;margin-bottom:6px">Claude bağlantısı</h2>
+      <p class="mute" style="margin:0;font-size:14px" id="claudeTxt">Giriş yapınca burada Claude'a vereceğin okuma bağlantısı çıkar.</p>
+      <code id="claudeLink" hidden></code>
+      <div class="row"><button class="btn" id="copyLink" hidden>Bağlantıyı kopyala</button></div>
+    </div>
+    <div class="card">
+      <h2 style="font-size:20px;margin-bottom:6px">Yedek</h2>
+      <p class="mute" style="margin:0 0 12px;font-size:14px">Girişliyken PC ve tablet kendiliğinden eşitlenir. Bunlar sadece yedek için.</p>
+      <div class="row"><button class="btn" id="exp">İlerlemeyi indir</button><label class="btn" for="imp">Yükle</label><input type="file" id="imp" accept=".json,application/json" hidden><span id="ioState" style="font-size:13px;color:var(--mute)"></span></div>
+    </div>
+  </section>
+</div>
 
-<style>
-#timer{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--ink);color:var(--bg);padding:10px max(5vw,16px);display:none}
-#timer .wrap{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-#tClock{font:800 30px/1 Archivo,sans-serif;font-variant-numeric:tabular-nums}
-#tName{flex:1;font-size:14px}
-#timer .btn{background:transparent;color:var(--bg);border-color:currentColor}
-</style>
 <div id="timer"><div class="wrap"><span id="tClock">00:00</span><span id="tName"></span><button class="btn" id="tPause">Duraklat</button><button class="btn" id="tStop">Bitir</button></div></div>
 
 <script>
@@ -266,7 +333,7 @@ function gen(d){
 const DAYS=[];for(let d=new Date(START);d<=END;d=add(d,1))DAYS.push({d:new Date(d),k:key(d),...gen(d)});
 const IDX=Object.fromEntries(DAYS.map((x,i)=>[x.k,i]));
 
-const MS=[["27 Ara","Yeniden başlangıç, hafta 4 telafisi","2026-12-27"],["31 Ara","Resmi ETS örnek testi","2026-12-31"],["2 Oca","Ara kontrol 1 · hedef 3,5–4,0","2027-01-02"],["3–11 Şub","YDS/1 başvurusu (geç: 18 Şub)","2027-02-11"],["6 Şub","Ara kontrol 2 · hedef 4,5","2027-02-06"],["8 Şub","Ramazan başlıyor","2027-02-08"],["24 Şub–4 Mar","ALES/1 başvurusu (geç: 17 Mar)","2027-03-04"],["9–11 Mar","Bayram (hafif)","2027-03-11"],["27 Mar","TOEFL iBT · TAA İzmir 10:00","2027-03-27"],["28 Mar","YDS/1","2027-03-28"],["18 Nis","ALES/1","2027-04-18"]];
+const MS=[["27 Ara","Yeniden başlangıç, hafta 4 telafisi","2026-12-27"],["31 Ara","Resmi ETS örnek testi","2026-12-31"],["2 Oca","Ara kontrol 1 · başlangıç ölçümü","2027-01-02"],["3–11 Şub","YDS/1 başvurusu (geç: 18 Şub)","2027-02-11"],["6 Şub","Ara kontrol 2 · hedef 4,5","2027-02-06"],["8 Şub","Ramazan başlıyor","2027-02-08"],["24 Şub–4 Mar","ALES/1 başvurusu (geç: 17 Mar)","2027-03-04"],["9–11 Mar","Bayram (hafif)","2027-03-11"],["27 Mar","TOEFL iBT · TAA İzmir 10:00","2027-03-27"],["28 Mar","YDS/1","2027-03-28"],["18 Nis","ALES/1","2027-04-18"]];
 
 let S={},db=null,cur=0,saving={};
 const LS="toefl-pano-v1";
@@ -321,10 +388,27 @@ function miles(){
 }
 $("rsList").innerHTML=Object.values(R).map(r=>`<a class="r" href="${r[1]}" target="_blank" rel="noopener"><b>${esc(r[0])}</b><span>${esc(r[2])}</span></a>`).join("")+`<div class="r"><b>Reader at Work 2</b><span>Basılı kitap, hafta 6–10</span></div><div class="r"><b>Claude</b><span>"→ Claude" yazan her şeyi bu sohbete gönder</span></div>`;
 
-function all(){stats();strip();day();miles()}
+function nx(){
+ const tk=today(),i=IDX[tk];const h=new Date().getHours();
+ const g=h<12?"Günaydın Yusuf":h<18?"İyi günler Yusuf":"İyi akşamlar Yusuf";
+ if(i==null){$("greet").textContent=g;$("nextCard").innerHTML=`<div><p class="eyebrow">Plan</p><h2>Plan dışı bir gün</h2></div>`;return}
+ const x=DAYS[i],s=st(x.k),core=x.t.filter(t=>t.core),left=core.filter(t=>!s.done.includes(t.k));
+ const lm=left.reduce((a,t)=>a+t.m,0);
+ let msg;
+ if(!left.length)msg="Çekirdek tamam. Bugün kazandın; ek görev bonus.";
+ else if(left.length===core.length)msg=h>=20?`Gün bitmeden sadece çekirdek: ~${lm} dk. Hemen başla, yarın değil.`:`Bugün henüz başlamadın. İlk adım 10 dakika.`;
+ else msg=`Çekirdekte ${left.length} görev, ~${lm} dk kaldı. Zinciri kırma.`;
+ $("greet").textContent=g+" · "+msg;
+ const t=left[0]||x.t.find(t=>!s.done.includes(t.k));
+ if(!t){$("nextCard").innerHTML=`<div><p class="eyebrow">Bugün</p><h2>Her şey bitti 🎉</h2><p class="mute">Raporunu yazdıysan dinlen. Yarın aynı saatte.</p></div>`;return}
+ $("nextCard").innerHTML=`<div class="nxt"><p class="eyebrow">Şimdi sıradaki${t.core?" · çekirdek":" · ek"}</p><h2>${esc(t.t)}</h2><p class="mute">${t.m?t.m+" dk":""}${t.extra?" · "+esc(t.extra):""}</p></div><div class="acts">${t.link?`<a class="btn" href="${t.link}" target="_blank" rel="noopener">Kaynağı aç</a>`:""}${t.m?`<button class="btn go big" id="nxGo">Başlat · ${t.m} dk</button>`:""}<button class="btn" id="nxDone">Bitti ✓</button></div>`;
+ const go=$("nxGo");if(go)go.onclick=()=>startT(t.m,t.t);
+ $("nxDone").onclick=()=>{s.done=[...new Set([...s.done,t.k])];saveLocal();all();push(x.k)};
+}
+function all(){stats();strip();day();miles();nx()}
 
 function push(k){window.FBSYNC&&window.FBSYNC.save(k,S[k])}
-window.APP={keys:()=>Object.keys(S),get:k=>S[k],apply(k,v){S[k]={done:[...(v.done||[])],report:v.report||""}},redraw(){saveLocal();const act=document.activeElement&&document.activeElement.id==="rep";stats();strip();miles();if(!act)day()}};
+window.APP={keys:()=>Object.keys(S),get:k=>S[k],apply(k,v){S[k]={done:[...(v.done||[])],report:v.report||""}},redraw(){saveLocal();const act=document.activeElement&&document.activeElement.id==="rep";stats();strip();miles();nx();if(!act)day()}};
 
 $("tasks").addEventListener("change",e=>{const k=e.target.dataset.k;if(!k)return;const x=DAYS[cur],s=st(x.k);s.done=e.target.checked?[...new Set([...s.done,k])]:s.done.filter(v=>v!==k);saveLocal();all();push(x.k)});
 $("strip").addEventListener("click",e=>{const b=e.target.closest("[data-i]");if(b){cur=+b.dataset.i;all()}});
@@ -352,7 +436,6 @@ $("imp").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=J
 </script>
 
 <script type="module">
-// Firebase ayarları: Firebase konsolundaki "firebaseConfig" değerlerini buraya yapıştır.
 const firebaseConfig = {
   apiKey: "AIzaSyAuC890FRTcEn3T3g1bkBwPtkEaXmbLfm8",
   authDomain: "workfort-57f02.firebaseapp.com",
@@ -362,42 +445,46 @@ const firebaseConfig = {
   appId: "1:648600404498:web:b3e7c50669c78fb5518ecb"
 };
 const $=id=>document.getElementById(id);
-if(firebaseConfig.apiKey){
- const V="https://www.gstatic.com/firebasejs/10.12.2/";
- try{
-  const {initializeApp}=await import(V+"firebase-app.js");
-  const {getAuth,GoogleAuthProvider,signInWithPopup,signInWithRedirect,onAuthStateChanged,signOut}=await import(V+"firebase-auth.js");
-  const {initializeFirestore,persistentLocalCache,doc,setDoc,collection,onSnapshot}=await import(V+"firebase-firestore.js");
-  const app=initializeApp(firebaseConfig),auth=getAuth(app);
-  const db=initializeFirestore(app,{localCache:persistentLocalCache()});
-  const btn=$("login"),sync=$("sync");btn.hidden=false;
-  let unsub=null;
-  btn.onclick=async()=>{
-   if(auth.currentUser){await signOut(auth);return}
-   const p=new GoogleAuthProvider();
-   try{await signInWithPopup(auth,p)}catch(e){if(/popup/.test(e.code||""))await signInWithRedirect(auth,p);else sync.textContent="Giriş yapılamadı: "+(e.code||e.message)}
-  };
-  onAuthStateChanged(auth,u=>{
-   unsub&&unsub();unsub=null;window.FBSYNC=null;
-   if(!u){btn.textContent="Google ile giriş yap";sync.textContent="Giriş yapmadın: sadece bu cihazda kaydediliyor";return}
-   btn.textContent="Çıkış";sync.textContent="Eşitleniyor…";
-   const col=collection(db,"users",u.uid,"days");
-   window.FBSYNC={save:(k,v)=>setDoc(doc(col,k),{done:v.done,report:v.report||"",updated:Date.now()}).catch(e=>sync.textContent="Kaydedilemedi: "+e.code)};
-   let first=true;
-   unsub=onSnapshot(col,q=>{
-    const remote={};q.forEach(d=>remote[d.id]=d.data());
-    if(first){first=false;
-     for(const k of APP.keys()){const l=APP.get(k),r=remote[k]||{done:[],report:""};
-      const done=[...new Set([...(r.done||[]),...l.done])],report=(r.report||"").length>=(l.report||"").length?(r.report||""):l.report;
-      if(done.length!==(r.done||[]).length||report!==(r.report||"")){remote[k]={done,report};window.FBSYNC.save(k,{done,report})}}
-    }
-    for(const k in remote)APP.apply(k,remote[k]);
-    APP.redraw();
-    sync.textContent=(q.metadata.fromCache?"Çevrimdışı, bağlanınca gönderilecek · ":"Eşitlendi · ")+(u.email||"");
-   },e=>sync.textContent="Eşitleme hatası: "+e.code);
-  });
- }catch(e){$("sync").textContent="Firebase yüklenemedi, bu cihazda kaydediliyor"}
-}
+const V="https://www.gstatic.com/firebasejs/10.12.2/";
+try{
+ const {initializeApp}=await import(V+"firebase-app.js");
+ const {getAuth,GoogleAuthProvider,signInWithPopup,signInWithRedirect,onAuthStateChanged,signOut}=await import(V+"firebase-auth.js");
+ const {initializeFirestore,persistentLocalCache,doc,setDoc,collection,onSnapshot}=await import(V+"firebase-firestore.js");
+ const app=initializeApp(firebaseConfig),auth=getAuth(app);
+ const db=initializeFirestore(app,{localCache:persistentLocalCache()});
+ const btn=$("login"),sync=$("sync"),av=$("avatar");btn.hidden=false;
+ let unsub=null;
+ btn.onclick=async()=>{
+  if(auth.currentUser){if(confirmOut())await signOut(auth);return}
+  const p=new GoogleAuthProvider();
+  try{await signInWithPopup(auth,p)}catch(e){if(/popup/.test(e.code||""))await signInWithRedirect(auth,p);else sync.textContent="Giriş yapılamadı: "+(e.code||e.message)}
+ };
+ function confirmOut(){if(btn.dataset.armed){delete btn.dataset.armed;return true}btn.dataset.armed=1;btn.textContent="Çıkmak için tekrar bas";setTimeout(()=>{delete btn.dataset.armed;if(auth.currentUser)btn.textContent="Çıkış"},3000);return false}
+ onAuthStateChanged(auth,u=>{
+  unsub&&unsub();unsub=null;window.FBSYNC=null;
+  if(!u){btn.textContent="Google ile giriş";btn.classList.add("go");av.style.display="none";sync.textContent="Sadece bu cihazda";$("claudeLink").hidden=true;$("copyLink").hidden=true;$("claudeTxt").textContent="Giriş yapınca burada Claude'a vereceğin okuma bağlantısı çıkar.";return}
+  btn.textContent="Çıkış";btn.classList.remove("go");
+  if(u.photoURL){av.src=u.photoURL;av.style.display="block"}
+  sync.textContent="Eşitleniyor…";
+  const link=`https://firestore.googleapis.com/v1/projects/${firebaseConfig.projectId}/databases/(default)/documents/users/${u.uid}/days?pageSize=300`;
+  $("claudeLink").textContent=link;$("claudeLink").hidden=false;$("copyLink").hidden=false;
+  $("claudeTxt").textContent="Bu bağlantıyı bir kez Claude sohbetine yapıştır. Claude işaretlerini ve raporlarını buradan okur.";
+  $("copyLink").onclick=async()=>{try{await navigator.clipboard.writeText(link);$("copyLink").textContent="Kopyalandı ✓"}catch(e){}};
+  const col=collection(db,"users",u.uid,"days");
+  window.FBSYNC={save:(k,v)=>setDoc(doc(col,k),{done:v.done,report:v.report||"",updated:Date.now()}).catch(e=>sync.textContent="Kaydedilemedi: "+e.code)};
+  let first=true;
+  unsub=onSnapshot(col,{includeMetadataChanges:true},q=>{
+   const remote={};q.forEach(d=>remote[d.id]=d.data());
+   if(first&&!q.metadata.fromCache){first=false;
+    for(const k of APP.keys()){const l=APP.get(k),r=remote[k]||{done:[],report:""};
+     const done=[...new Set([...(r.done||[]),...l.done])],report=(r.report||"").length>=(l.report||"").length?(r.report||""):l.report;
+     if(done.length!==(r.done||[]).length||report!==(r.report||"")){remote[k]={done,report};window.FBSYNC.save(k,{done,report})}}
+   }
+   if(!first||!q.metadata.fromCache){for(const k in remote)APP.apply(k,remote[k]);APP.redraw()}
+   sync.textContent=q.metadata.fromCache?"Çevrimdışı · sonra gönderilecek":q.metadata.hasPendingWrites?"Kaydediliyor…":"Eşitlendi ✓";
+  },e=>sync.textContent="Eşitleme hatası: "+e.code);
+ });
+}catch(e){$("sync").textContent="Firebase yüklenemedi · bu cihazda"}
 </script>
 </body>
 </html>
