@@ -253,8 +253,8 @@ const weekOf=d=>Math.floor((d-W0)/864e5/7)+1;
 
 const EXPL={
 "2026-12-27":{note:"Yeniden başlangıç. Bugün sadece 3 iş, ~1,5 saat. Amaç tek: zinciri başlatmak.",t:[anki(1),gram("Present perfect 1–2 (Murphy 7–8)"),T("talk","Dinleme: 1 Academic Talk + 1 dk sesli özet",30,1,yt("Academic Talk")),rep()]},
-"2026-12-28":{note:"Kaçan haftanın gramerini bu hafta kapatıyoruz. Çekirdek ~2,5 saat.",t:[anki(1),gram("Present perfect 3 + PP continuous (Murphy 9–12)",40),T("raw","Okuma: RAW 1'den 2 parça (biri 10 dk süreli), TOEFL usulü",60,1,R.raw1[1]),T("ctw","Complete the Words 3 set",30,0,R.isa[1]),T("sh","20 cümle shadowing",20,0,yt("Listen and Repeat")),def(),rep()]},
-"2026-12-29":{t:[anki(1),gram("for/since + past perfect (Murphy 13–16)",40),T("talk","Dinleme: 2 Academic Talk + not + 1 dk özet",50,1,yt("Academic Talk")),T("iv","Konuşma: 4 Interview kaydet; birinin metni → Claude",40,0,yt("Take an Interview")),def(),rep()]},
+"2026-12-28":{note:"Kaçan haftanın gramerini bu hafta kapatıyoruz. Çekirdek ~2,5 saat.",t:[anki(1),gram("Present perfect continuous, how long, for/since (Murphy 9–12)",40),T("raw","Okuma: RAW 1'den 2 parça (biri 10 dk süreli), TOEFL usulü",60,1,R.raw1[1]),T("ctw","Complete the Words 3 set",30,0,R.isa[1]),T("sh","20 cümle shadowing",20,0,yt("Listen and Repeat")),def(),rep()]},
+"2026-12-29":{t:[anki(1),gram("Present perfect vs past simple + past perfect (Murphy 13–16)",40),T("talk","Dinleme: 2 Academic Talk + not + 1 dk özet",50,1,yt("Academic Talk")),T("iv","Konuşma: 4 Interview kaydet; birinin metni → Claude",40,0,yt("Take an Interview")),def(),rep()]},
 "2026-12-30":{t:[anki(1),gram("used to + passive 1–2 (Murphy 18, 42–43)",40),T("wr","Yazma: 1 e-posta + 1 Academic Discussion → Claude",70,1,yt("Write an Email")),T("rev","Aralık hata defterini baştan oku",30,0),rep()]},
 "2026-12-31":{note:"Yıl sonu: hafif gün.",t:[anki(1),gram("Passive 3–5 (Murphy 44–46)"),T("talk","Dinleme: 2 Academic Talk + 1 dk sesli özet",50,1,yt("Academic Talk")),rep()]},
 "2027-01-01":{note:"Yılbaşı: hafif gün.",t:[anki(1),gram("Modals: can/could, could have (Murphy 26–28)"),T("rev","Write an Email şablonu + Interview yapısına 15 dk göz at",15,0),rep()]},
@@ -268,13 +268,13 @@ const EXPL={
 
 const GR={
 6:["Gerund vs infinitive 1 (Murphy 53–56)","Gerund vs infinitive 2 (Murphy 57–60)","Linking: although / in spite of / despite (Murphy 113)","in case, unless, as long as (Murphy 114–115)","so/such, enough/too (Murphy 102–103)","Comparatives + superlatives (Murphy 105–110)"],
-7:["Reported speech 1–2 (Murphy 47–48)","Questions 2: dolaylı sorular tekrar (Murphy 50)","-ing and -ed clauses (Murphy 97)","Relative clauses 4–5 tekrar (Murphy 95–96)","Adjectives and adverbs (Murphy 99–101)","Karışık tekrar 20 soru"],
+7:["Reported speech 1–2 (Murphy 47–48)","Questions 2: dolaylı sorular tekrar (Murphy 50)","-ing and -ed clauses (Murphy 97)","Relative clauses 4–5 tekrar (Murphy 95–96)","Adjectives and adverbs (Murphy 99–101)","Comparatives + superlatives (Murphy 105–110)"],
 8:["Verb + preposition (Murphy 132–136)","Adjective + preposition (Murphy 130–131)","Noun + preposition (Murphy 129)","Phrasal verbs 1–3 (Murphy 137–139)","Phrasal verbs 4–6 (Murphy 140–142)","Karışık tekrar 20 soru"],
 9:["Hedging: may/might, should tekrar (Murphy 29–30, 33–34)","wish, if I knew / if I had known (Murphy 39–41)","Phrasal verbs 7–9 (Murphy 143–145)","Countable / uncountable (Murphy 69–71)","the 1–4 (Murphy 73–76)","Karışık tekrar 20 soru"],
 10:["Collocations: make/do, take/have + hata defteri","Hata defterinden en zayıf konu 1","Hata defterinden en zayıf konu 2","Özne–fiil uyumu + tense karışık 20 soru","Soru kalıpları + dolaylı sorular karışık","Ara kontrol günü: gramer yok"]
 };
 const YDS={11:"YDS: kelime ve gramer soruları",12:"YDS: çeviri (İng–Tr, Tr–İng) + cloze test",13:"YDS: cümle tamamlama + paragraf",14:"YDS: anlamca en yakın cümle + anlamı bozan cümle",15:"YDS: karışık 20 soru",16:"YDS: karışık 20 soru"};
-const WNOTE={6:"Hafta 6: Reading + Listening görevleri. RAW 2'ye geç.",7:"Hafta 7: Writing haftası. Her gün fazladan 1 yazı.",8:"Hafta 8: Speaking haftası. Telaffuz: vurgu, bağlama, tonlama.",9:"Hafta 9: Speaking + Writing yoğun; YDS'ye giriş.",10:"Hafta 10: Ramazan öncesi son tam hafta. Bütün şablonlar otursun.",11:"Ramazan ritmi: sabah dinç saatlerde Anki + okuma/dinleme; iftardan sonra üretim.",12:"Ramazan ritmi. Cumartesi iftardan sonra tam TOEFL denemesi.",13:"Ramazan ritmi. Cumartesi sabah çıkmış YDS (180 dk).",14:"Ramazan ritmi. Cumartesi iftardan sonra tam TOEFL denemesi.",15:"Bayram haftası: bayram günleri sadece Anki + 1 dinleme.",16:"Son yoğun hafta: 2 tam TOEFL + son çıkmış YDS.",17:"Sınav haftası."};
+const WNOTE={6:"Hafta 6: RAW 2'ye geçiş. Cumartesi ilk kontrol: resmi ETS örnek testi.",7:"Hafta 7: Writing haftası. Her gün fazladan 1 yazı.",8:"Hafta 8: Speaking haftası. Telaffuz: vurgu, bağlama, tonlama.",9:"Hafta 9: Speaking + Writing yoğun; YDS'ye giriş.",10:"Hafta 10: Ramazan öncesi son tam hafta. Bütün şablonlar otursun.",11:"Ramazan ritmi: sabah dinç saatlerde Anki + okuma/dinleme; iftardan sonra üretim.",12:"Ramazan ritmi. Cumartesi iftardan sonra tam TOEFL denemesi.",13:"Ramazan ritmi. Cumartesi sabah çıkmış YDS (180 dk).",14:"Ramazan ritmi. Cumartesi iftardan sonra tam TOEFL denemesi.",15:"Bayram haftası: bayram günleri sadece Anki + 1 dinleme.",16:"Son yoğun hafta: 2 tam TOEFL + son çıkmış YDS.",17:"Sınav haftası."};
 
 function gen(d){
  const k=key(d),w=weekOf(d),wd=d.getDay();
@@ -282,7 +282,7 @@ function gen(d){
  const i=wd===0?6:wd-1;
  if(w<=10){
   if(wd===0)return{note:"Dinlenme günü.",t:[anki(1),T("tv","İngilizce altyazılı 1 dizi bölümü",45,0)]};
-  if(k==="2027-02-06")return{note:"ARA KONTROL 2 — tam deneme. Hedef: her bölümde 4,5.",t:[anki(0),T("full","Tam deneme, 4 bölüm, süreli; puanları → Claude",90,1,R.isa[1]),T("ana","Analiz: her yanlışı deftere yaz",40,1),rep()]};
+  if(k==="2027-02-06")return{note:"ARA KONTROL 2 — tam deneme. Hedef: 9 Ocak sonucuna göre her bölümde +0,5.",t:[anki(0),T("full","Tam deneme, 4 bölüm, süreli; puanları → Claude",90,1,R.isa[1]),T("ana","Analiz: her yanlışı deftere yaz",40,1),rep()]};
   const raw=w>=6?"RAW 2":"RAW 1";
   const t=[anki(1),gram(GR[w][i])];
   const S=[
@@ -334,7 +334,7 @@ function gen(d){
 const DAYS=[];for(let d=new Date(START);d<=END;d=add(d,1))DAYS.push({d:new Date(d),k:key(d),...gen(d)});
 const IDX=Object.fromEntries(DAYS.map((x,i)=>[x.k,i]));
 
-const MS=[["27 Ara","Yeniden başlangıç, hafta 4 telafisi","2026-12-27"],["9 Oca","İlk kontrol · resmi ETS örnek testi","2027-01-09"],["3–11 Şub","YDS/1 başvurusu (geç: 18 Şub)","2027-02-11"],["6 Şub","Ara kontrol 2 · hedef 4,5","2027-02-06"],["8 Şub","Ramazan başlıyor","2027-02-08"],["24 Şub–4 Mar","ALES/1 başvurusu (geç: 17 Mar)","2027-03-04"],["9–11 Mar","Bayram (hafif)","2027-03-11"],["27 Mar","TOEFL iBT · TAA İzmir 10:00","2027-03-27"],["28 Mar","YDS/1","2027-03-28"],["18 Nis","ALES/1","2027-04-18"]];
+const MS=[["27 Ara","Yeniden başlangıç, hafta 4 telafisi","2026-12-27"],["9 Oca","İlk kontrol · resmi ETS örnek testi","2027-01-09"],["3–11 Şub","YDS/1 başvurusu (geç: 18 Şub)","2027-02-11"],["6 Şub","Ara kontrol 2 · 9 Ocak'a göre +0,5","2027-02-06"],["8 Şub","Ramazan başlıyor","2027-02-08"],["24 Şub–4 Mar","ALES/1 başvurusu (geç: 17 Mar)","2027-03-04"],["9–11 Mar","Bayram (hafif)","2027-03-11"],["27 Mar","TOEFL iBT · TAA İzmir 10:00","2027-03-27"],["28 Mar","YDS/1","2027-03-28"],["18 Nis","ALES/1","2027-04-18"]];
 
 let S={},db=null,cur=0,saving={};
 const LS="toefl-pano-v1";
