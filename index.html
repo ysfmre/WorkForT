@@ -256,10 +256,11 @@ const EXPL={
 "2026-12-28":{note:"Kaçan haftanın gramerini bu hafta kapatıyoruz. Çekirdek ~2,5 saat.",t:[anki(1),gram("Present perfect 3 + PP continuous (Murphy 9–12)",40),T("raw","Okuma: RAW 1'den 2 parça (biri 10 dk süreli), TOEFL usulü",60,1,R.raw1[1]),T("ctw","Complete the Words 3 set",30,0,R.isa[1]),T("sh","20 cümle shadowing",20,0,yt("Listen and Repeat")),def(),rep()]},
 "2026-12-29":{t:[anki(1),gram("for/since + past perfect (Murphy 13–16)",40),T("talk","Dinleme: 2 Academic Talk + not + 1 dk özet",50,1,yt("Academic Talk")),T("iv","Konuşma: 4 Interview kaydet; birinin metni → Claude",40,0,yt("Take an Interview")),def(),rep()]},
 "2026-12-30":{t:[anki(1),gram("used to + passive 1–2 (Murphy 18, 42–43)",40),T("wr","Yazma: 1 e-posta + 1 Academic Discussion → Claude",70,1,yt("Write an Email")),T("rev","Aralık hata defterini baştan oku",30,0),rep()]},
-"2026-12-31":{note:"Hafif gün. Resmi örnek test: gerçeğe en yakın ölçüm.",t:[anki(1),gram("Passive 3–5 (Murphy 44–46)"),T("ets","Resmi ETS örnek testi (40 dk); puanları kaydet → Claude",40,1,R.ets[1]),rep()]},
-"2027-01-01":{note:"Yılbaşı: hafif gün. Yarın ara kontrol 1.",t:[anki(1),gram("Modals: can/could, could have (Murphy 26–28)"),T("rev","Write an Email şablonu + Interview yapısına 15 dk göz at",15,0),rep()]},
-"2027-01-02":{note:"ARA KONTROL 1 — tam deneme. Puan hedefi yok, bu bir başlangıç ölçümü. Sadece eksiksiz bitir.",t:[anki(0),T("full","Tam deneme, 4 bölüm, süreli (~90 dk); puanları → Claude",90,1,R.isa[1]),T("ana","Analiz: her yanlışı deftere yaz",40,1),T("wrs","Writing ve Speaking cevaplarının metni → Claude",15,0),rep()]},
-"2027-01-03":{note:"Dinlenme. Ocak planı ara kontrol sonucuna göre ayarlanacak.",t:[anki(1),T("tv","İngilizce altyazılı 1 dizi bölümü",45,0)]},
+"2026-12-31":{note:"Yıl sonu: hafif gün.",t:[anki(1),gram("Passive 3–5 (Murphy 44–46)"),T("talk","Dinleme: 2 Academic Talk + 1 dk sesli özet",50,1,yt("Academic Talk")),rep()]},
+"2027-01-01":{note:"Yılbaşı: hafif gün.",t:[anki(1),gram("Modals: can/could, could have (Murphy 26–28)"),T("rev","Write an Email şablonu + Interview yapısına 15 dk göz at",15,0),rep()]},
+"2027-01-02":{note:"Haftanın toparlanması: kaçan haftanın gramerini tekrar et, bir yazı yaz.",t:[anki(1),gram("Karışık tekrar: present perfect, past perfect, passive (20 soru)"),T("wr","Yazma: 1 e-posta + 1 Academic Discussion → Claude",70,1,yt("Write an Email")),T("iv","Konuşma: 4 Interview kaydet",30,0,yt("Take an Interview")),def(),rep()]},
+"2027-01-03":{note:"Dinlenme günü. 9 Ocak'ta ilk kontrol: resmi ETS örnek testi.",t:[anki(1),T("tv","İngilizce altyazılı 1 dizi bölümü",45,0)]},
+"2027-01-09":{note:"İLK KONTROL: resmi ETS örnek testi. Gerçek sınav gibi çöz: tek oturum, süreli, telefon başka odada.",t:[anki(0),T("ets","Resmi ETS örnek testi, baştan sona süreli; puanları → Claude",90,1,R.ets[1]),T("ana","Analiz: her yanlışı hata defterine yaz",40,1),T("wrs","Writing ve Speaking cevaplarının metni → Claude",15,0),rep()]},
 "2027-03-27":{note:"SINAV GÜNÜ. Kimlik + yedek pasaport + ETS ve TAA e-postalarının çıktısı. 09:30'da merkezde ol.",t:[T("exam","TOEFL iBT — TAA İzmir, Alsancak 1379 Sk. No. 39, 10:00",90,1),T("rest","Akşam: çalışma yok, dinlen, erken yat",0,1)]},
 "2027-03-28":{note:"YDS günü. Hiçbir soruyu boş bırakma; yanlış doğruyu götürmez.",t:[T("yds","YDS/1 — 80 soru, 180 dk",180,1,R.osym[1])]},
 "2027-03-26":{note:"Yarın sınav. Hafif tekrar, erken uyku.",t:[anki(1),T("light","Hafif YDS tekrarı + Interview yapısı 1 tur",40,1),T("bag","Çantayı hazırla: kimlik, pasaport, e-posta çıktıları, su",5,1)]}
@@ -333,7 +334,7 @@ function gen(d){
 const DAYS=[];for(let d=new Date(START);d<=END;d=add(d,1))DAYS.push({d:new Date(d),k:key(d),...gen(d)});
 const IDX=Object.fromEntries(DAYS.map((x,i)=>[x.k,i]));
 
-const MS=[["27 Ara","Yeniden başlangıç, hafta 4 telafisi","2026-12-27"],["31 Ara","Resmi ETS örnek testi","2026-12-31"],["2 Oca","Ara kontrol 1 · başlangıç ölçümü","2027-01-02"],["3–11 Şub","YDS/1 başvurusu (geç: 18 Şub)","2027-02-11"],["6 Şub","Ara kontrol 2 · hedef 4,5","2027-02-06"],["8 Şub","Ramazan başlıyor","2027-02-08"],["24 Şub–4 Mar","ALES/1 başvurusu (geç: 17 Mar)","2027-03-04"],["9–11 Mar","Bayram (hafif)","2027-03-11"],["27 Mar","TOEFL iBT · TAA İzmir 10:00","2027-03-27"],["28 Mar","YDS/1","2027-03-28"],["18 Nis","ALES/1","2027-04-18"]];
+const MS=[["27 Ara","Yeniden başlangıç, hafta 4 telafisi","2026-12-27"],["9 Oca","İlk kontrol · resmi ETS örnek testi","2027-01-09"],["3–11 Şub","YDS/1 başvurusu (geç: 18 Şub)","2027-02-11"],["6 Şub","Ara kontrol 2 · hedef 4,5","2027-02-06"],["8 Şub","Ramazan başlıyor","2027-02-08"],["24 Şub–4 Mar","ALES/1 başvurusu (geç: 17 Mar)","2027-03-04"],["9–11 Mar","Bayram (hafif)","2027-03-11"],["27 Mar","TOEFL iBT · TAA İzmir 10:00","2027-03-27"],["28 Mar","YDS/1","2027-03-28"],["18 Nis","ALES/1","2027-04-18"]];
 
 let S={},db=null,cur=0,saving={};
 const LS="toefl-pano-v1";
