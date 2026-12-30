@@ -112,6 +112,18 @@ a{color:inherit}button{font:inherit;cursor:pointer;color:inherit}
 .t input:hover{background:var(--grnsoft)}
 .t input:checked{background:var(--grn)}
 .t input:checked::after{content:"";width:8px;height:14px;border:solid var(--ongrn);border-width:0 4px 4px 0;transform:translateY(-2px) rotate(45deg)}
+#ownList{list-style:none;margin:0;padding:0}
+#ownList li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:10px 0;border-top:var(--px) dashed color-mix(in srgb,var(--edge) 25%,transparent);font-size:19px;overflow-wrap:anywhere}
+#ownList li::before{content:none}
+#ownList b{color:var(--grn);font-size:16px;white-space:nowrap}
+#ownList button{width:44px;height:44px;border:0;background:none;font-size:20px;color:var(--mute)}
+#ownList button:hover{color:var(--red)}
+#ownForm{margin-top:12px}
+#ownForm[hidden]{display:none}
+#ownForm input{height:46px;font:18px var(--bf);padding:0 12px;border:var(--px) solid var(--edge);background:var(--sunk);color:var(--ink);border-radius:0}
+#ownTxt{flex:1 1 220px}
+.ownm{display:inline-flex;align-items:center;gap:6px;color:var(--mute)}
+#ownMin{width:84px}
 .t.ko .tx{color:var(--red)}
 .btn.no{color:var(--red)}
 .btn.no[aria-pressed=true]{background:var(--red);color:var(--card)}
@@ -203,6 +215,15 @@ details[open].card summary::before{content:"▼ "}
       <div id="dMeta"></div>
       <div id="dNote"></div>
       <div id="tasks"></div>
+      <div class="grp" id="own">
+        <h3>My extras <small>things you did outside the plan</small></h3>
+        <ul id="ownList"></ul>
+        <form id="ownForm" class="row">
+          <input id="ownTxt" type="text" maxlength="160" placeholder="e.g. Watched a TED talk" aria-label="What did you do?" autocomplete="off">
+          <label class="ownm"><input id="ownMin" type="number" min="1" max="300" value="15" inputmode="numeric" aria-label="Minutes"> min</label>
+          <button class="btn go" type="submit">Add</button>
+        </form>
+      </div>
       <div id="done">★ Core complete! Your streak is safe. Extra tasks are bonus XP.</div>
     </section>
     <aside class="card">
@@ -361,7 +382,7 @@ let S={},db=null,cur=0,saving={};
 const LS="toefl-pano-v1",PEN=30;
 try{S=JSON.parse(localStorage.getItem(LS)||"{}")}catch(e){S={}}
 const saveLocal=()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}};
-const st=k=>(S[k]||(S[k]={done:[],missed:[],report:""}),S[k].missed||(S[k].missed=[]),S[k]);
+const st=k=>(S[k]||(S[k]={done:[],missed:[],report:""}),S[k].missed||(S[k].missed=[]),S[k].own||(S[k].own=[]),S[k]);
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
@@ -378,14 +399,14 @@ function stats(){
  const td=DAYS[ti]&&ti>=0?pct(DAYS[ti]):0;$("todayPct").textContent=td+"%";$("todayBar").style.width=td+"%";
  let a=0,b=0;for(let i=0;i<=ti&&i<DAYS.length;i++){const x=DAYS[i];b+=x.t.length;a+=(S[x.k]?.done||[]).filter(k=>x.t.some(t=>t.k===k)).length}
  const ap=b?Math.round(a/b*100):0;$("allPct").textContent=ap+"%";$("allBar").style.width=ap+"%";
- let xp=0;for(const x of DAYS){const d=S[x.k]?.done||[];for(const t of x.t)if(d.includes(t.k))xp+=t.m||5;else if((S[x.k]?.missed||[]).includes(t.k))xp-=PEN}
+ let xp=0;for(const x of DAYS){const d=S[x.k]?.done||[];for(const t of x.t)if(d.includes(t.k))xp+=t.m||5;else if((S[x.k]?.missed||[]).includes(t.k))xp-=PEN;for(const o of S[x.k]?.own||[])xp+=o.m}
  const L=300,lv=1+Math.floor(xp/L),neg=xp<0,r=neg?Math.min(-xp,L):xp%L;$("lvl").textContent=String(lv).replace("-","−");$("xpTxt").textContent=neg?"−"+(-xp)+" XP · in debt":r+" / "+L+" XP";$("xpBar").style.width=(r/L*100)+"%";$("xpBar").closest(".stat").classList.toggle("debt",neg);
  if(window.__lv!=null&&lv>window.__lv&&lv>1)toast("LEVEL "+lv+"!");window.__lv=lv;
 }
 
 function strip(){
  const tk=today();
- $("strip").innerHTML=DAYS.map((x,i)=>{const p=pct(x),past=x.k<tk;const c=["d",i===cur?"cur":"",p===100?"full":coreDone(x)?"full":p>0?"part":past?"miss":"",x.note&&/CHECKPOINT|EXAM DAY|YDS day/.test(x.note)?"ev":""].join(" ");return `<button class="${c}" data-i="${i}" role="listitem" aria-label="${x.k}"><span>${GK[x.d.getDay()]}</span><b>${x.d.getDate()}</b><span>${AYL[x.d.getMonth()]}</span></button>`}).join("");
+ $("strip").innerHTML=DAYS.map((x,i)=>{const p=pct(x),past=x.k<tk;const c=["d",i===cur?"cur":"",p===100?"full":coreDone(x)?"full":p>0||S[x.k]?.own?.length?"part":past?"miss":"",x.note&&/CHECKPOINT|EXAM DAY|YDS day/.test(x.note)?"ev":""].join(" ");return `<button class="${c}" data-i="${i}" role="listitem" aria-label="${x.k}"><span>${GK[x.d.getDay()]}</span><b>${x.d.getDate()}</b><span>${AYL[x.d.getMonth()]}</span></button>`}).join("");
  const el=$("strip").children[cur];el&&el.scrollIntoView({inline:"center",block:"nearest"});
 }
 
@@ -399,6 +420,8 @@ function day(){
  const row=t=>{const on=s.done.includes(t.k),ms=!on&&s.missed.includes(t.k);return `<div class="t ${on?"dn":""} ${ms?"ko":""}"><input type="checkbox" id="c-${x.k}-${t.k}" data-k="${t.k}" ${on?"checked":""} aria-label="${esc(t.t)}"><label class="tx" for="c-${x.k}-${t.k}">${esc(t.t)}<small>${t.m?t.m+" min":""}${t.extra?" · "+esc(t.extra):""}</small>${t.link?`<a class="src" href="${t.link}" target="_blank" rel="noopener">Open resource ↗</a>`:""}</label><div class="acts">${can&&!on?`<button class="btn no" data-miss="${t.k}" aria-pressed="${ms}">${ms?"Missed · −30 XP":"Didn't do it"}</button>`:""}${t.m?`<button class="btn go" data-tm="${t.m}" data-n="${esc(t.t)}">Start</button>`:""}</div></div>`};
  const c=x.t.filter(t=>t.core),e=x.t.filter(t=>!t.core);
  $("tasks").innerHTML=`<div class="grp"><h3>Core <small>required</small></h3>${c.map(row).join("")}</div>`+(e.length?`<div class="grp"><h3>Extra <small>optional, bonus XP</small></h3>${e.map(row).join("")}</div>`:"");
+ $("own").hidden=!can&&!s.own.length;$("ownForm").hidden=!can;
+ $("ownList").innerHTML=s.own.map(o=>`<li><span>${esc(o.t)}</span><b>${o.m} min · +${o.m} XP</b><button type="button" data-own="${esc(o.id)}" aria-label="Delete: ${esc(o.t)}">✕</button></li>`).join("");
  $("done").style.display=coreDone(x)?"block":"none";
  $("rep").value=s.report||"";$("repState").textContent=s.report?"Saved":"";
 }
@@ -432,9 +455,11 @@ function nx(){
 function all(){stats();strip();day();miles();nx()}
 
 function push(k){window.FBSYNC&&window.FBSYNC.save(k,S[k])}
-window.APP={keys:()=>Object.keys(S),get:k=>S[k],apply(k,v){S[k]={done:[...(v.done||[])],missed:[...(v.missed||[])],report:v.report||"",u:v.updated||v.u}},redraw(){saveLocal();const act=document.activeElement&&document.activeElement.id==="rep";stats();strip();miles();nx();if(!act)day()}};
+window.APP={keys:()=>Object.keys(S),get:k=>S[k],apply(k,v){S[k]={done:[...(v.done||[])],missed:[...(v.missed||[])],own:[...(v.own||[])],report:v.report||"",u:v.updated||v.u}},redraw(){saveLocal();const act=document.activeElement&&document.activeElement.id==="rep";stats();strip();miles();nx();if(!act)day()}};
 
 $("tasks").addEventListener("change",e=>{const k=e.target.dataset.k;if(!k)return;const x=DAYS[cur],s=st(x.k);if(e.target.checked){const tt=x.t.find(t=>t.k===k);toast("+"+((tt&&tt.m)||5)+" XP")}s.done=e.target.checked?[...new Set([...s.done,k])]:s.done.filter(v=>v!==k);s.missed=s.missed.filter(v=>v!==k);s.u=Date.now();saveLocal();all();push(x.k)});
+$("ownForm").addEventListener("submit",e=>{e.preventDefault();const t=$("ownTxt").value.trim();if(!t){$("ownTxt").focus();return}const m=Math.min(300,Math.max(1,Math.round(+$("ownMin").value)||15)),x=DAYS[cur],s=st(x.k);s.own=[...s.own,{id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),t,m}];s.u=Date.now();$("ownTxt").value="";toast("+"+m+" XP");saveLocal();all();push(x.k);$("ownTxt").focus({preventScroll:true})});
+$("ownList").addEventListener("click",e=>{const b=e.target.closest("[data-own]");if(!b)return;const x=DAYS[cur],s=st(x.k);s.own=s.own.filter(o=>o.id!==b.dataset.own);s.u=Date.now();saveLocal();all();push(x.k)});
 $("strip").addEventListener("click",e=>{const b=e.target.closest("[data-i]");if(b){cur=+b.dataset.i;all()}});
 $("prev").onclick=()=>{if(cur>0){cur--;all()}};
 $("next").onclick=()=>{if(cur<DAYS.length-1){cur++;all()}};
@@ -454,9 +479,9 @@ $("tStop").onclick=()=>{clearInterval(tm);$("timer").style.display="none"};
 
 cur=Math.max(0,IDX[today()]??(today()>DAYS[DAYS.length-1].k?DAYS.length-1:0));
 all();
-$("copyRep").onclick=async()=>{const x=DAYS[cur],t=`Evening report ${x.k}\nDone: ${x.t.filter(t=>st(x.k).done.includes(t.k)).map(t=>t.t).join("; ")||"-"}\nNot done: ${x.t.filter(t=>!st(x.k).done.includes(t.k)).map(t=>t.t).join("; ")||"-"}\n\n${$("rep").value.trim()}`;try{await navigator.clipboard.writeText(t);$("repState").textContent="Copied, paste it to Claude"}catch(e){$("rep").value=t;$("rep").select();$("repState").textContent="Copy the selected text"}};
+$("copyRep").onclick=async()=>{const x=DAYS[cur],t=`Evening report ${x.k}\nDone: ${x.t.filter(t=>st(x.k).done.includes(t.k)).map(t=>t.t).join("; ")||"-"}\nNot done: ${x.t.filter(t=>!st(x.k).done.includes(t.k)).map(t=>t.t).join("; ")||"-"}\nMy extras: ${st(x.k).own.map(o=>o.t+" ("+o.m+" min)").join("; ")||"-"}\n\n${$("rep").value.trim()}`;try{await navigator.clipboard.writeText(t);$("repState").textContent="Copied, paste it to Claude"}catch(e){$("rep").value=t;$("rep").select();$("repState").textContent="Copy the selected text"}};
 $("exp").onclick=()=>{const b=new Blob([JSON.stringify({v:1,at:new Date().toISOString(),S},null,1)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="toefl-progress-"+today()+".json";document.body.appendChild(a);a.click();a.remove();$("ioState").textContent="Downloaded"};
-$("imp").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text()).S||{};for(const k in d){const a=st(k),b=d[k];a.done=[...new Set([...a.done,...(b.done||[])])];a.missed=[...new Set([...a.missed,...(b.missed||[])])].filter(v=>!a.done.includes(v));a.u=Date.now();if(b.report&&(!a.report||b.report.length>a.report.length))a.report=b.report}saveLocal();all();$("ioState").textContent="Uploaded and merged"}catch(x){$("ioState").textContent="Could not read the file"}e.target.value=""};
+$("imp").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text()).S||{};for(const k in d){const a=st(k),b=d[k];a.done=[...new Set([...a.done,...(b.done||[])])];a.missed=[...new Set([...a.missed,...(b.missed||[])])].filter(v=>!a.done.includes(v));a.own=[...a.own,...(b.own||[]).filter(o=>!a.own.some(p=>p.id===o.id))];a.u=Date.now();if(b.report&&(!a.report||b.report.length>a.report.length))a.report=b.report}saveLocal();all();$("ioState").textContent="Uploaded and merged"}catch(x){$("ioState").textContent="Could not read the file"}e.target.value=""};
 }
 </script>
 <script type="module">
@@ -495,16 +520,16 @@ try{
   $("claudeTxt").textContent="Paste this link into your Claude chat once. Claude reads your ticks and reports from here.";
   $("copyLink").onclick=async()=>{try{await navigator.clipboard.writeText(link);$("copyLink").textContent="Copied ✓"}catch(e){}};
   const col=collection(db,"users",u.uid,"days");
-  window.FBSYNC={save:(k,v)=>setDoc(doc(col,k),{done:v.done,missed:v.missed||[],report:v.report||"",updated:v.u||Date.now()}).catch(e=>sync.textContent="Could not save: "+e.code)};
+  window.FBSYNC={save:(k,v)=>setDoc(doc(col,k),{done:v.done,missed:v.missed||[],own:v.own||[],report:v.report||"",updated:v.u||Date.now()}).catch(e=>sync.textContent="Could not save: "+e.code)};
   let first=true;
   unsub=onSnapshot(col,{includeMetadataChanges:true},q=>{
    const remote={};q.forEach(d=>remote[d.id]=d.data());
    if(first&&!q.metadata.fromCache){first=false;
     for(const k of APP.keys()){const l=APP.get(k),r=remote[k];
-     if(!l.done.length&&!(l.missed||[]).length&&!l.report)if(!l.u)continue;
+     if(!l.done.length&&!(l.missed||[]).length&&!(l.own||[]).length&&!l.report)if(!l.u)continue;
      if(r&&l.u){if(l.u<=(r.updated||0))continue;remote[k]={...l,updated:l.u};window.FBSYNC.save(k,l);continue}
      const R=r||{done:[],report:""},done=[...new Set([...(R.done||[]),...l.done])],missed=[...new Set([...(R.missed||[]),...(l.missed||[])])].filter(v=>!done.includes(v)),report=(R.report||"").length>=(l.report||"").length?(R.report||""):l.report;
-     if(!r||done.length!==(R.done||[]).length||report!==(R.report||"")){const v={done,missed,report,u:Date.now()};remote[k]={...v,updated:v.u};window.FBSYNC.save(k,v)}}
+     if(!r||done.length!==(R.done||[]).length||report!==(R.report||"")){const v={done,missed,own:[...(R.own||[]),...(l.own||[]).filter(o=>!(R.own||[]).some(p=>p.id===o.id))],report,u:Date.now()};remote[k]={...v,updated:v.u};window.FBSYNC.save(k,v)}}
    }
    if(!first||!q.metadata.fromCache){for(const k in remote)APP.apply(k,remote[k]);APP.redraw()}
    sync.textContent=q.metadata.fromCache?"Offline · will send later":q.metadata.hasPendingWrites?"Saving…":"Synced ✓";
