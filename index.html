@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>WorkForT · TOEFL çalışma panosu</title>
+<title>WorkForT · TOEFL study board</title>
 <meta name="theme-color" content="#f3ead6" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1e1c30" media="(prefers-color-scheme: dark)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -110,6 +110,11 @@ a{color:inherit}button{font:inherit;cursor:pointer;color:inherit}
 .t input:hover{background:var(--grnsoft)}
 .t input:checked{background:var(--grn)}
 .t input:checked::after{content:"";width:8px;height:14px;border:solid var(--ongrn);border-width:0 4px 4px 0;transform:translateY(-2px) rotate(45deg)}
+.t.ko .tx{color:var(--red)}
+.btn.no{color:var(--red)}
+.btn.no[aria-pressed=true]{background:var(--red);color:var(--card)}
+.src{display:inline-block;margin-top:4px;font-size:16px;font-weight:600;color:var(--blu);text-underline-offset:3px;padding:4px 0}
+@media(max-width:620px){.t{grid-template-columns:46px minmax(0,1fr)}.t .acts{grid-column:2;justify-content:flex-start}}
 .t.dn .tx{text-decoration:line-through;color:var(--mute)}
 .tx{font-size:19px;cursor:pointer;line-height:1.45}
 .tx small{display:block;color:var(--mute);font-size:16px;margin-top:3px}
@@ -156,8 +161,8 @@ details[open].card summary::before{content:"▼ "}
 <body>
 
 <header class="top"><div class="wrap tb">
-  <div class="brand"><span class="logo">W</span><b>WORKFORT</b><span class="mute">TOEFL · 27 Mart 2027</span></div>
-  <div class="acct"><span id="sync">Bu cihazda kaydediliyor</span><img id="avatar" alt=""><button class="btn" id="login" hidden>Google ile giriş</button></div>
+  <div class="brand"><span class="logo">W</span><b>WORKFORT</b><span class="mute">TOEFL · 27 March 2027</span></div>
+  <div class="acct"><span id="sync">Saving on this device</span><img id="avatar" alt=""><button class="btn" id="login" hidden>Sign in with Google</button></div>
 </div></header>
 <div id="toast" role="status" aria-live="polite"></div>
 
@@ -165,28 +170,28 @@ details[open].card summary::before{content:"▼ "}
   <section class="hero">
     <div class="card">
       <p id="greet"></p>
-      <div class="count"><span id="days">…</span><span class="px">GÜN KALDI</span></div>
-      <p class="sub">TOEFL iBT 27 Mart 10:00 · TAA İzmir<br>YDS 28 Mart</p>
+      <div class="count"><span id="days">…</span><span class="px">DAYS LEFT</span></div>
+      <p class="sub">TOEFL iBT 27 March 10:00 · TAA İzmir<br>YDS 28 March</p>
     </div>
     <div class="stats">
-      <div class="card stat lv"><span class="k">Seviye</span><span class="v">LV <span id="lvl">1</span></span><div class="bar"><i id="xpBar"></i></div><span class="k" id="xpTxt" style="margin-top:6px">0 / 300 XP</span></div>
-      <div class="card stat fire"><span class="k">Seri (çekirdek tamam)</span><span class="v"><span id="streak">0</span> GÜN</span></div>
-      <div class="card stat"><span class="k">Bugün</span><span class="v" id="todayPct">0%</span><div class="bar"><i id="todayBar"></i></div></div>
-      <div class="card stat"><span class="k">Plan geneli</span><span class="v" id="allPct">0%</span><div class="bar"><i id="allBar"></i></div></div>
+      <div class="card stat lv"><span class="k">Level</span><span class="v">LV <span id="lvl">1</span></span><div class="bar"><i id="xpBar"></i></div><span class="k" id="xpTxt" style="margin-top:6px">0 / 300 XP</span></div>
+      <div class="card stat fire"><span class="k">Streak (core complete)</span><span class="v"><span id="streak">0</span> DAYS</span></div>
+      <div class="card stat"><span class="k">Today</span><span class="v" id="todayPct">0%</span><div class="bar"><i id="todayBar"></i></div></div>
+      <div class="card stat"><span class="k">Whole plan</span><span class="v" id="allPct">0%</span><div class="bar"><i id="allBar"></i></div></div>
     </div>
   </section>
 
   <section class="sec card quest">
     <div id="nextCard"></div>
-    <div class="alt row"><span style="flex:1;min-width:200px">Canın istemiyor mu? Sadece 10 dakika dene.</span><button class="btn" id="start10">10 dk başla</button></div>
+    <div class="alt row"><span style="flex:1;min-width:200px">Not in the mood? Try just 10 minutes.</span><button class="btn" id="start10">Start 10 min</button></div>
   </section>
 </main>
 
 <nav class="navbar"><div class="wrap">
-  <button class="nb" id="prev" aria-label="Önceki gün">◀</button>
+  <button class="nb" id="prev" aria-label="Previous day">◀</button>
   <div id="strip" role="list"></div>
-  <button class="nb" id="next" aria-label="Sonraki gün">▶</button>
-  <button class="nb" id="goToday">Bugün</button>
+  <button class="nb" id="next" aria-label="Next day">▶</button>
+  <button class="nb" id="goToday">Today</button>
 </div></nav>
 
 <div class="wrap">
@@ -196,165 +201,165 @@ details[open].card summary::before{content:"▼ "}
       <div id="dMeta"></div>
       <div id="dNote"></div>
       <div id="tasks"></div>
-      <div id="done">★ Çekirdek tamam! Zincir sağlam. Ek görevler bonus XP.</div>
+      <div id="done">★ Core complete! Your streak is safe. Extra tasks are bonus XP.</div>
     </section>
     <aside class="card">
-      <h3 class="ttl">Akşam raporu</h3>
-      <p class="mute" style="margin:0 0 10px;font-size:16px">3–5 cümle, İngilizce: ne yaptın, ne zordu, ne öğrendin.</p>
+      <h3 class="ttl">Evening report</h3>
+      <p class="mute" style="margin:0 0 10px;font-size:16px">3–5 sentences: what you did, what was hard, what you learned.</p>
       <textarea id="rep" placeholder="Today I studied…"></textarea>
-      <div class="row" style="margin-top:12px"><button class="btn go" id="saveRep">Kaydet</button><button class="btn" id="copyRep">Kopyala</button><span id="repState"></span></div>
+      <div class="row" style="margin-top:12px"><button class="btn go" id="saveRep">Save</button><button class="btn" id="copyRep">Copy</button><span id="repState"></span></div>
     </aside>
   </div>
 
   <section class="sec two">
-    <div class="card"><h2 class="ttl">Kilometre taşları</h2><div id="msList"></div></div>
-    <div class="card"><h2 class="ttl">Haftalar</h2><div id="wkList"></div></div>
+    <div class="card"><h2 class="ttl">Milestones</h2><div id="msList"></div></div>
+    <div class="card"><h2 class="ttl">Weeks</h2><div id="wkList"></div></div>
   </section>
 
   <section class="sec">
-    <h2>Kaynaklar</h2>
+    <h2>Resources</h2>
     <div class="rs" id="rsList"></div>
   </section>
 
   <section class="sec two">
     <details class="card" id="claudeBox">
-      <summary>Claude bağlantısı</summary>
-      <p class="mute" style="margin:12px 0 0;font-size:16px" id="claudeTxt">Giriş yapınca burada Claude'a vereceğin okuma bağlantısı çıkar.</p>
+      <summary>Claude link</summary>
+      <p class="mute" style="margin:12px 0 0;font-size:16px" id="claudeTxt">Sign in to see the read link you can give to Claude.</p>
       <code id="claudeLink" hidden></code>
-      <div class="row"><button class="btn" id="copyLink" hidden>Bağlantıyı kopyala</button></div>
+      <div class="row"><button class="btn" id="copyLink" hidden>Copy link</button></div>
     </details>
     <details class="card">
-      <summary>Yedek</summary>
-      <p class="mute" style="margin:12px 0;font-size:16px">Girişliyken PC ve tablet kendiliğinden eşitlenir. Bunlar sadece yedek için.</p>
-      <div class="row"><button class="btn" id="exp">İlerlemeyi indir</button><label class="btn" for="imp">Yükle</label><input type="file" id="imp" accept=".json,application/json" hidden><span id="ioState" style="font-size:16px;color:var(--mute)"></span></div>
+      <summary>Backup</summary>
+      <p class="mute" style="margin:12px 0;font-size:16px">When you are signed in, your PC and tablet sync by themselves. These buttons are only for backup.</p>
+      <div class="row"><button class="btn" id="exp">Download progress</button><label class="btn" for="imp">Upload</label><input type="file" id="imp" accept=".json,application/json" hidden><span id="ioState" style="font-size:16px;color:var(--mute)"></span></div>
     </details>
   </section>
 </div>
 
-<div id="timer"><div class="wrap"><span id="tClock">00:00</span><span id="tName"></span><button class="btn" id="tPause">Duraklat</button><button class="btn" id="tStop">Bitir</button></div></div>
+<div id="timer"><div class="wrap"><span id="tClock">00:00</span><span id="tName"></span><button class="btn" id="tPause">Pause</button><button class="btn" id="tStop">Stop</button></div></div>
 
 <script>function toast(m){const el=document.getElementById("toast");if(!el)return;el.textContent=m;el.classList.remove("on");void el.offsetWidth;el.classList.add("on")}
 
 {
 const R={
- anki:["AnkiDroid","https://play.google.com/store/apps/details?id=com.ichi2.anki","AWL + 400 Must Have desteleri"],
- decks:["AnkiWeb desteleri","https://ankiweb.net/shared/decks","Deste bul ve indir"],
- murphy:["Murphy – Grammar in Use","https://uomus.edu.iq/img/lectures21/MUCLecture_2022_5217521.pdf","5. baskı, cevaplı PDF"],
- raw1:["Reader at Work 1","https://fliphtml5.com/lerue/gsub/Reader_at_Work_1/","204 parça, TOEFL usulü çalış"],
- tst:["TST Prep (YouTube)","https://www.youtube.com/results?search_query=TST+Prep+TOEFL+2026","Görev stratejileri"],
- isa:["English with Isa","https://share.google/rOxZWc0gHpXTOWW3X","2026 formatında 12 alıştırma"],
- tres:["TOEFL Resources","https://www.toeflresources.com/","Writing ve Speaking şablonları"],
- ets:["ETS TOEFL","https://www.ets.org/toefl.html","Resmi örnek test ve bilgiler"],
- walker:["Dr. Walker English","https://www.youtube.com/@DrWalkerEnglish","C1 kelime ve üslup (şubattan sonra)"],
- osym:["ÖSYM","https://www.osym.gov.tr/","YDS çıkmış sorular, başvurular"]
+ anki:["AnkiDroid","https://play.google.com/store/apps/details?id=com.ichi2.anki","AWL + 400 Must Have decks"],
+ decks:["AnkiWeb decks","https://ankiweb.net/shared/decks","Find and download decks"],
+ murphy:["Murphy – Grammar in Use","https://uomus.edu.iq/img/lectures21/MUCLecture_2022_5217521.pdf","5th edition PDF with answers"],
+ raw1:["Reader at Work 1","https://fliphtml5.com/lerue/gsub/Reader_at_Work_1/","204 passages, study them TOEFL style"],
+ tst:["TST Prep (YouTube)","https://www.youtube.com/results?search_query=TST+Prep+TOEFL+2026","Strategies for each task"],
+ isa:["English with Isa","https://share.google/rOxZWc0gHpXTOWW3X","12 practice sets in the 2026 format"],
+ tres:["TOEFL Resources","https://www.toeflresources.com/","Writing and Speaking templates"],
+ ets:["ETS TOEFL","https://www.ets.org/toefl.html","Official practice test and information"],
+ walker:["Dr. Walker English","https://www.youtube.com/@DrWalkerEnglish","C1 vocabulary and style (after February)"],
+ osym:["ÖSYM","https://www.osym.gov.tr/","Past YDS papers and applications"]
 };
 const yt=q=>"https://www.youtube.com/results?search_query="+encodeURIComponent("TST Prep TOEFL "+q);
 const T=(k,t,m,core,link,extra)=>({k,t,m,core:!!core,link,extra});
-const anki=c=>T("anki","Anki: AWL 15 + 400 Must Have 10 yeni kart + tekrarlar",40,c,R.anki[1]);
-const gram=(u,m=30)=>T("gram","Gramer: "+u,m,1,R.murphy[1],"Key to Exercises ile kontrol et, hataları deftere yaz");
-const rep=()=>T("rep","Akşam raporu (sağdaki kutu)",5,1);
-const def=()=>T("def","Hata defteri: günün hataları + kural",15,0);
+const anki=c=>T("anki","Anki: 15 new AWL cards + 10 new 400 Must Have cards + reviews",40,c,R.anki[1]);
+const gram=(u,m=30)=>T("gram","Grammar: "+u,m,1,R.murphy[1],"check with the Key to Exercises, write mistakes in your notebook");
+const rep=()=>T("rep","Evening report (the box on this page)",5,1);
+const def=()=>T("def","Mistake notebook: today's mistakes + the rule",15,0);
 
 const pad=n=>String(n).padStart(2,"0");
 const key=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
 const mk=(y,m,dd)=>new Date(y,m-1,dd);
 const add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
 const START=mk(2026,12,27),END=mk(2027,3,28),W0=mk(2026,11,30),EXAM=mk(2027,3,27);
-const AYL=["Oca","Şub","Mar","Nis","May","Haz","Tem","Ağu","Eyl","Eki","Kas","Ara"];
-const GUN=["Pazar","Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi"];
-const GK=["Paz","Pzt","Sal","Çar","Per","Cum","Cmt"];
+const AYL=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const GUN=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+const GK=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
 const weekOf=d=>Math.floor((d-W0)/864e5/7)+1;
 
 const EXPL={
-"2026-12-27":{note:"Yeniden başlangıç. Bugün sadece 3 iş, ~1,5 saat. Amaç tek: zinciri başlatmak.",t:[anki(1),gram("Present perfect 1–2 (Murphy 7–8)"),T("talk","Dinleme: 1 Academic Talk + 1 dk sesli özet",30,1,yt("Academic Talk")),rep()]},
-"2026-12-28":{note:"Kaçan haftanın gramerini bu hafta kapatıyoruz. Çekirdek ~2,5 saat.",t:[anki(1),gram("Present perfect continuous, how long, for/since (Murphy 9–12)",40),T("raw","Okuma: RAW 1'den 2 parça (biri 10 dk süreli), TOEFL usulü",60,1,R.raw1[1]),T("ctw","Complete the Words 3 set",30,0,R.isa[1]),T("sh","20 cümle shadowing",20,0,yt("Listen and Repeat")),def(),rep()]},
-"2026-12-29":{t:[anki(1),gram("Present perfect vs past simple + past perfect (Murphy 13–16)",40),T("talk","Dinleme: 2 Academic Talk + not + 1 dk özet",50,1,yt("Academic Talk")),T("iv","Konuşma: 4 Interview kaydet; birinin metni → Claude",40,0,yt("Take an Interview")),def(),rep()]},
-"2026-12-30":{t:[anki(1),gram("used to + passive 1–2 (Murphy 18, 42–43)",40),T("wr","Yazma: 1 e-posta + 1 Academic Discussion → Claude",70,1,yt("Write an Email")),T("rev","Aralık hata defterini baştan oku",30,0),rep()]},
-"2026-12-31":{note:"Yıl sonu: hafif gün.",t:[anki(1),gram("Passive 3–5 (Murphy 44–46)"),T("talk","Dinleme: 2 Academic Talk + 1 dk sesli özet",50,1,yt("Academic Talk")),rep()]},
-"2027-01-01":{note:"Yılbaşı: hafif gün.",t:[anki(1),gram("Modals: can/could, could have (Murphy 26–28)"),T("rev","Write an Email şablonu + Interview yapısına 15 dk göz at",15,0),rep()]},
-"2027-01-02":{note:"Haftanın toparlanması: kaçan haftanın gramerini tekrar et, bir yazı yaz.",t:[anki(1),gram("Karışık tekrar: present perfect, past perfect, passive (20 soru)"),T("wr","Yazma: 1 e-posta + 1 Academic Discussion → Claude",70,1,yt("Write an Email")),T("iv","Konuşma: 4 Interview kaydet",30,0,yt("Take an Interview")),def(),rep()]},
-"2027-01-03":{note:"Dinlenme günü. 9 Ocak'ta ilk kontrol: resmi ETS örnek testi.",t:[anki(1),T("tv","İngilizce altyazılı 1 dizi bölümü",45,0)]},
-"2027-01-09":{note:"İLK KONTROL: resmi ETS örnek testi. Gerçek sınav gibi çöz: tek oturum, süreli, telefon başka odada.",t:[anki(0),T("ets","Resmi ETS örnek testi, baştan sona süreli; puanları → Claude",90,1,R.ets[1]),T("ana","Analiz: her yanlışı hata defterine yaz",40,1),T("wrs","Writing ve Speaking cevaplarının metni → Claude",15,0),rep()]},
-"2027-03-27":{note:"SINAV GÜNÜ. Kimlik + yedek pasaport + ETS ve TAA e-postalarının çıktısı. 09:30'da merkezde ol.",t:[T("exam","TOEFL iBT — TAA İzmir, Alsancak 1379 Sk. No. 39, 10:00",90,1),T("rest","Akşam: çalışma yok, dinlen, erken yat",0,1)]},
-"2027-03-28":{note:"YDS günü. Hiçbir soruyu boş bırakma; yanlış doğruyu götürmez.",t:[T("yds","YDS/1 — 80 soru, 180 dk",180,1,R.osym[1])]},
-"2027-03-26":{note:"Yarın sınav. Hafif tekrar, erken uyku.",t:[anki(1),T("light","Hafif YDS tekrarı + Interview yapısı 1 tur",40,1),T("bag","Çantayı hazırla: kimlik, pasaport, e-posta çıktıları, su",5,1)]}
+"2026-12-27":{note:"Fresh start. Only 3 tasks today, ~1.5 hours. One goal: start the streak.",t:[anki(1),gram("Present perfect 1–2 (Murphy 7–8)"),T("talk","Listening: 1 Academic Talk + a 1-min spoken summary",30,1,yt("Academic Talk")),rep()]},
+"2026-12-28":{note:"This week we catch up on the grammar you missed. Core ~2.5 hours.",t:[anki(1),gram("Present perfect continuous, how long, for/since (Murphy 9–12)",40),T("raw","Reading: 2 passages from RAW 1 (one timed, 10 min), TOEFL style",60,1,R.raw1[1]),T("ctw","Complete the Words: 3 sets",30,0,R.isa[1]),T("sh","Shadowing: 20 sentences",20,0,yt("Listen and Repeat")),def(),rep()]},
+"2026-12-29":{t:[anki(1),gram("Present perfect vs past simple + past perfect (Murphy 13–16)",40),T("talk","Listening: 2 Academic Talks + notes + a 1-min summary",50,1,yt("Academic Talk")),T("iv","Speaking: record 4 Interview answers; send one transcript → Claude",40,0,yt("Take an Interview")),def(),rep()]},
+"2026-12-30":{t:[anki(1),gram("used to + passive 1–2 (Murphy 18, 42–43)",40),T("wr","Writing: 1 email + 1 Academic Discussion → Claude",70,1,yt("Write an Email")),T("rev","Reread your December mistake notebook",30,0),rep()]},
+"2026-12-31":{note:"End of the year: light day.",t:[anki(1),gram("Passive 3–5 (Murphy 44–46)"),T("talk","Listening: 2 Academic Talks + a 1-min spoken summary",50,1,yt("Academic Talk")),rep()]},
+"2027-01-01":{note:"New Year's Day: light day.",t:[anki(1),gram("Modals: can/could, could have (Murphy 26–28)"),T("rev","Review the Write an Email template + Interview structure for 15 min",15,0),rep()]},
+"2027-01-02":{note:"Wrap up the week: review the grammar you caught up on and do some writing.",t:[anki(1),gram("Mixed review: present perfect, past perfect, passive (20 questions)"),T("wr","Writing: 1 email + 1 Academic Discussion → Claude",70,1,yt("Write an Email")),T("iv","Speaking: record 4 Interview answers",30,0,yt("Take an Interview")),def(),rep()]},
+"2027-01-03":{note:"Rest day. First checkpoint on 9 January: the official ETS practice test.",t:[anki(1),T("tv","1 TV episode with English subtitles",45,0)]},
+"2027-01-09":{note:"CHECKPOINT 1: official ETS practice test. Treat it like the real exam: one sitting, timed, phone in another room.",t:[anki(0),T("ets","Official ETS practice test, fully timed; send scores → Claude",90,1,R.ets[1]),T("ana","Analysis: write every mistake in your notebook",40,1),T("wrs","Send your Writing and Speaking answers as text → Claude",15,0),rep()]},
+"2027-03-27":{note:"EXAM DAY. Bring your ID, your passport as backup, and printed ETS and TAA emails. Be at the centre by 09:30.",t:[T("exam","TOEFL iBT: TAA İzmir, Alsancak 1379 Sk. No. 39, 10:00",90,1),T("rest","Evening: no studying, rest, go to bed early",0,1)]},
+"2027-03-28":{note:"YDS day. Leave no question blank; wrong answers do not cancel correct ones.",t:[T("yds","YDS/1: 80 questions, 180 min",180,1,R.osym[1])]},
+"2027-03-26":{note:"Exam tomorrow. Light review, early night.",t:[anki(1),T("light","Light YDS review + one round of Interview structure",40,1),T("bag","Pack your bag: ID, passport, printed emails, water",5,1)]}
 };
 
 const GR={
 6:["Gerund vs infinitive 1 (Murphy 53–56)","Gerund vs infinitive 2 (Murphy 57–60)","Linking: although / in spite of / despite (Murphy 113)","in case, unless, as long as (Murphy 114–115)","so/such, enough/too (Murphy 102–103)","Comparatives + superlatives (Murphy 105–110)"],
-7:["Reported speech 1–2 (Murphy 47–48)","Questions 2: dolaylı sorular tekrar (Murphy 50)","-ing and -ed clauses (Murphy 97)","Relative clauses 4–5 tekrar (Murphy 95–96)","Adjectives and adverbs (Murphy 99–101)","Comparatives + superlatives (Murphy 105–110)"],
-8:["Verb + preposition (Murphy 132–136)","Adjective + preposition (Murphy 130–131)","Noun + preposition (Murphy 129)","Phrasal verbs 1–3 (Murphy 137–139)","Phrasal verbs 4–6 (Murphy 140–142)","Karışık tekrar 20 soru"],
-9:["Hedging: may/might, should tekrar (Murphy 29–30, 33–34)","wish, if I knew / if I had known (Murphy 39–41)","Phrasal verbs 7–9 (Murphy 143–145)","Countable / uncountable (Murphy 69–71)","the 1–4 (Murphy 73–76)","Karışık tekrar 20 soru"],
-10:["Collocations: make/do, take/have + hata defteri","Hata defterinden en zayıf konu 1","Hata defterinden en zayıf konu 2","Özne–fiil uyumu + tense karışık 20 soru","Soru kalıpları + dolaylı sorular karışık","Ara kontrol günü: gramer yok"]
+7:["Reported speech 1–2 (Murphy 47–48)","Questions 2: indirect questions review (Murphy 50)","-ing and -ed clauses (Murphy 97)","Relative clauses 4–5 review (Murphy 95–96)","Adjectives and adverbs (Murphy 99–101)","Comparatives + superlatives (Murphy 105–110)"],
+8:["Verb + preposition (Murphy 132–136)","Adjective + preposition (Murphy 130–131)","Noun + preposition (Murphy 129)","Phrasal verbs 1–3 (Murphy 137–139)","Phrasal verbs 4–6 (Murphy 140–142)","Mixed review, 20 questions"],
+9:["Hedging: may/might, should review (Murphy 29–30, 33–34)","wish, if I knew / if I had known (Murphy 39–41)","Phrasal verbs 7–9 (Murphy 143–145)","Countable / uncountable (Murphy 69–71)","the 1–4 (Murphy 73–76)","Mixed review, 20 questions"],
+10:["Collocations: make/do, take/have + mistake notebook","Your weakest topic from the mistake notebook, no. 1","Your weakest topic from the mistake notebook, no. 2","Subject–verb agreement + mixed tenses, 20 questions","Question forms + indirect questions, mixed","Checkpoint day: no grammar"]
 };
-const YDS={11:"YDS: kelime ve gramer soruları",12:"YDS: çeviri (İng–Tr, Tr–İng) + cloze test",13:"YDS: cümle tamamlama + paragraf",14:"YDS: anlamca en yakın cümle + anlamı bozan cümle",15:"YDS: karışık 20 soru",16:"YDS: karışık 20 soru"};
-const WNOTE={6:"Hafta 6: RAW 2'ye geçiş. Cumartesi ilk kontrol: resmi ETS örnek testi.",7:"Hafta 7: Writing haftası. Her gün fazladan 1 yazı.",8:"Hafta 8: Speaking haftası. Telaffuz: vurgu, bağlama, tonlama.",9:"Hafta 9: Speaking + Writing yoğun; YDS'ye giriş.",10:"Hafta 10: Ramazan öncesi son tam hafta. Bütün şablonlar otursun.",11:"Ramazan ritmi: sabah dinç saatlerde Anki + okuma/dinleme; iftardan sonra üretim.",12:"Ramazan ritmi. Cumartesi iftardan sonra tam TOEFL denemesi.",13:"Ramazan ritmi. Cumartesi sabah çıkmış YDS (180 dk).",14:"Ramazan ritmi. Cumartesi iftardan sonra tam TOEFL denemesi.",15:"Bayram haftası: bayram günleri sadece Anki + 1 dinleme.",16:"Son yoğun hafta: 2 tam TOEFL + son çıkmış YDS.",17:"Sınav haftası."};
+const YDS={11:"YDS: vocabulary and grammar questions",12:"YDS: translation (EN–TR, TR–EN) + cloze test",13:"YDS: sentence completion + paragraphs",14:"YDS: closest meaning + irrelevant sentence",15:"YDS: 20 mixed questions",16:"YDS: 20 mixed questions"};
+const WNOTE={6:"Week 6: move on to RAW 2. First checkpoint on Saturday: the official ETS practice test.",7:"Week 7: Writing week. One extra text every day.",8:"Week 8: Speaking week. Pronunciation: stress, linking, intonation.",9:"Week 9: focus on Speaking + Writing; introduction to YDS.",10:"Week 10: last full week before Ramadan. Know all your templates by heart.",11:"Ramadan rhythm: Anki + reading/listening in the fresh morning hours; writing and speaking after iftar.",12:"Ramadan rhythm. Full TOEFL practice test on Saturday after iftar.",13:"Ramadan rhythm. Past YDS paper on Saturday morning (180 min).",14:"Ramadan rhythm. Full TOEFL practice test on Saturday after iftar.",15:"Eid week: only Anki + 1 listening on the holidays.",16:"Last intensive week: 2 full TOEFL tests + the last past YDS paper.",17:"Exam week."};
 
 function gen(d){
  const k=key(d),w=weekOf(d),wd=d.getDay();
  if(EXPL[k])return{note:EXPL[k].note||WNOTE[w]||"",t:EXPL[k].t};
  const i=wd===0?6:wd-1;
  if(w<=10){
-  if(wd===0)return{note:"Dinlenme günü.",t:[anki(1),T("tv","İngilizce altyazılı 1 dizi bölümü",45,0)]};
-  if(k==="2027-02-06")return{note:"ARA KONTROL 2 — tam deneme. Hedef: 9 Ocak sonucuna göre her bölümde +0,5.",t:[anki(0),T("full","Tam deneme, 4 bölüm, süreli; puanları → Claude",90,1,R.isa[1]),T("ana","Analiz: her yanlışı deftere yaz",40,1),rep()]};
+  if(wd===0)return{note:"Rest day.",t:[anki(1),T("tv","1 TV episode with English subtitles",45,0)]};
+  if(k==="2027-02-06")return{note:"CHECKPOINT 2: full practice test. Goal: +0.5 in every section compared with 9 January.",t:[anki(0),T("full","Full practice test, 4 sections, timed; send scores → Claude",90,1,R.isa[1]),T("ana","Analysis: write every mistake in your notebook",40,1),rep()]};
   const raw=w>=6?"RAW 2":"RAW 1";
   const t=[anki(1),gram(GR[w][i])];
   const S=[
-   [T("raw","Okuma: "+raw+"'den 2 parça (biri 10 dk süreli), TOEFL usulü",60,1,w>=6?null:R.raw1[1]),T("ctw","Complete the Words 3 set",30,0,R.isa[1]),T("sh","20 cümle shadowing",20,0,yt("Listen and Repeat"))],
-   [T("talk","Dinleme: 2 Academic Talk, not al, her birini 1 dk sesli özetle",50,1,yt("Academic Talk")),T("lr","Listen and Repeat 14 cümle",20,0,yt("Listen and Repeat")),T("car","Choose a Response 10 soru",20,0,yt("Choose a Response"))],
-   [T("em","Yazma: 1 e-posta (şablonla) → Claude",40,1,yt("Write an Email")),T("dl","Read in Daily Life 10 soru + "+raw+"'den 1 parça",50,0,R.isa[1])],
-   [T("iv","Konuşma: 4 Interview kaydet, dinle, tekrar kaydet; birinin metni → Claude",40,1,yt("Take an Interview")),T("ca","Conversation + Announcement 10 soru",30,0,yt("Conversation Announcement")),T("raw2",raw+"'den 1 parça",40,0)],
-   [T("bas","Yazma: Build a Sentence 10 soru (6 dk) + Academic Discussion 120+ kelime → Claude",60,1,yt("Build a Sentence")),T("car","Choose a Response 20 soru",30,0,yt("Choose a Response"))],
-   [T("mini","Mini test: her görevden 1 set, süreli + hata analizi",120,1,R.isa[1]),T("sum","Haftanın bir okuma parçasını 5–6 cümleyle özetle → Claude",20,0)]
+   [T("raw","Reading: 2 passages from "+raw+" (one timed, 10 min), TOEFL style",60,1,w>=6?null:R.raw1[1]),T("ctw","Complete the Words: 3 sets",30,0,R.isa[1]),T("sh","Shadowing: 20 sentences",20,0,yt("Listen and Repeat"))],
+   [T("talk","Listening: 2 Academic Talks, take notes, summarise each aloud for 1 min",50,1,yt("Academic Talk")),T("lr","Listen and Repeat: 14 sentences",20,0,yt("Listen and Repeat")),T("car","Choose a Response: 10 questions",20,0,yt("Choose a Response"))],
+   [T("em","Writing: 1 email (use the template) → Claude",40,1,yt("Write an Email")),T("dl","Read in Daily Life: 10 questions + 1 passage from "+raw,50,0,R.isa[1])],
+   [T("iv","Speaking: record 4 Interview answers, listen, record again; send one transcript → Claude",40,1,yt("Take an Interview")),T("ca","Conversation + Announcement: 10 questions",30,0,yt("Conversation Announcement")),T("raw2","Reading: 1 passage from "+raw,40,0)],
+   [T("bas","Writing: Build a Sentence, 10 questions (6 min) + Academic Discussion, 120+ words → Claude",60,1,yt("Build a Sentence")),T("car","Choose a Response: 20 questions",30,0,yt("Choose a Response"))],
+   [T("mini","Mini test: 1 set of each task, timed + mistake analysis",120,1,R.isa[1]),T("sum","Summarise one of this week's passages in 5–6 sentences → Claude",20,0)]
   ][i];
   t.push(...S);
-  if(w===7&&i<5)t.push(T("xw","Ek yazı: 1 e-posta veya 1 Academic Discussion → Claude",40,0,yt("Academic Discussion")));
-  if(w===8&&i<5)t.push(T("xs","Ek konuşma: 4 Interview + telaffuz (vurgu, bağlama) 20 dk",40,0,yt("Take an Interview")));
-  if(w===9&&i<5)t.push(T("xy","YDS soru tiplerine giriş 20 dk",20,0,R.osym[1]));
-  if(w===10&&i===4)t.push(T("c1","C1 kalıpları: nitelendirme (arguably, to some extent) listesi",20,0,R.walker[1]));
+  if(w===7&&i<5)t.push(T("xw","Extra writing: 1 email or 1 Academic Discussion → Claude",40,0,yt("Academic Discussion")));
+  if(w===8&&i<5)t.push(T("xs","Extra speaking: 4 Interview answers + 20 min pronunciation (stress, linking)",40,0,yt("Take an Interview")));
+  if(w===9&&i<5)t.push(T("xy","Introduction to YDS question types, 20 min",20,0,R.osym[1]));
+  if(w===10&&i===4)t.push(T("c1","C1 phrases: a list of hedges (arguably, to some extent)",20,0,R.walker[1]));
   t.push(def(),rep());
   return{note:WNOTE[w]||"",t};
  }
  if(w<=14){
-  if(wd===0)return{note:"Analiz + hafif gün.",t:[anki(1),T("ana","Haftanın deneme hatalarını analiz et, deftere yaz",40,1),rep()]};
+  if(wd===0)return{note:"Analysis + light day.",t:[anki(1),T("ana","Analyse this week's test mistakes and write them in your notebook",40,1),rep()]};
   if(wd===6){
-   if(w===13)return{note:WNOTE[w],t:[anki(1),T("yds","Sabah: çıkmış YDS, 180 dk süreli",180,1,R.osym[1]),rep()]};
-   if(w===11)return{note:WNOTE[w],t:[anki(1),T("mini","İftardan sonra: mini test, her görevden 1 set",90,1,R.isa[1]),rep()]};
-   return{note:WNOTE[w],t:[anki(1),T("full","İftardan sonra: tam TOEFL denemesi; puanları → Claude",90,1,R.isa[1]),rep()]};
+   if(w===13)return{note:WNOTE[w],t:[anki(1),T("yds","Morning: past YDS paper, timed, 180 min",180,1,R.osym[1]),rep()]};
+   if(w===11)return{note:WNOTE[w],t:[anki(1),T("mini","After iftar: mini test, 1 set of each task",90,1,R.isa[1]),rep()]};
+   return{note:w===14?"CHECKPOINT 3: full TOEFL practice test after iftar. Goal: 4.5+ in every section.":WNOTE[w],t:[anki(1),T("full","After iftar: full TOEFL practice test; send scores → Claude",90,1,R.isa[1]),rep()]};
   }
-  const P=[[T("iv","İftardan sonra: 4 Interview kaydet; birinin metni → Claude",40,1,yt("Take an Interview"))],[T("em","İftardan sonra: 1 e-posta → Claude",40,1,yt("Write an Email"))],[T("ad","İftardan sonra: 1 Academic Discussion → Claude",40,1,yt("Academic Discussion"))],[T("iv","İftardan sonra: 4 Interview + Listen and Repeat 14 cümle",40,1,yt("Take an Interview"))],[T("bas","İftardan sonra: Build a Sentence 10 + 1 e-posta → Claude",40,1,yt("Build a Sentence"))]][i];
-  const RL=i%2?T("talk","Sabah: 2 Academic Talk + Conversation 10 soru",50,0,yt("Academic Talk")):T("raw","Sabah: 2 okuma parçası (TOEFL formatı) + Complete the Words 2 set",50,0,R.isa[1]);
-  return{note:WNOTE[w],t:[anki(1),T("yds",YDS[w]+" (gramer bloğu yerine)",40,1,R.osym[1]),...P,RL,rep()]};
+  const P=[[T("iv","After iftar: record 4 Interview answers; send one transcript → Claude",40,1,yt("Take an Interview"))],[T("em","After iftar: 1 email → Claude",40,1,yt("Write an Email"))],[T("ad","After iftar: 1 Academic Discussion → Claude",40,1,yt("Academic Discussion"))],[T("iv","After iftar: 4 Interview answers + Listen and Repeat, 14 sentences",40,1,yt("Take an Interview"))],[T("bas","After iftar: Build a Sentence, 10 questions + 1 email → Claude",40,1,yt("Build a Sentence"))]][i];
+  const RL=i%2?T("talk","Morning: 2 Academic Talks + Conversation, 10 questions",50,0,yt("Academic Talk")):T("raw","Morning: 2 reading passages (TOEFL format) + Complete the Words, 2 sets",50,0,R.isa[1]);
+  return{note:WNOTE[w],t:[anki(1),T("yds",YDS[w]+" (instead of grammar)",40,1,R.osym[1]),...P,RL,rep()]};
  }
  const bay=["2027-03-09","2027-03-10","2027-03-11"].includes(k);
- if(bay)return{note:"Bayram: sadece Anki + 1 dinleme.",t:[anki(1),T("talk","1 Academic Talk dinle, not al",30,1,yt("Academic Talk"))]};
+ if(bay)return{note:"Eid: only Anki + 1 listening.",t:[anki(1),T("talk","Listen to 1 Academic Talk and take notes",30,1,yt("Academic Talk"))]};
  if(w===15){
-  if(k==="2027-03-08")return{note:"Ramazan'ın son günü: hafif.",t:[anki(1),T("rev","Hata defteri tekrarı",30,1),rep()]};
-  if(wd===6)return{note:WNOTE[w],t:[anki(1),T("full","Tam TOEFL denemesi; puanları → Claude",90,1,R.isa[1]),T("ana","Analiz",40,1),rep()]};
-  if(wd===0)return{note:WNOTE[w],t:[anki(1),T("yds","Çıkmış YDS, 180 dk süreli",180,1,R.osym[1]),rep()]};
+  if(k==="2027-03-08")return{note:"Last day of Ramadan: light day.",t:[anki(1),T("rev","Mistake notebook review",30,1),rep()]};
+  if(wd===6)return{note:WNOTE[w],t:[anki(1),T("full","Full TOEFL practice test; send scores → Claude",90,1,R.isa[1]),T("ana","Analysis",40,1),rep()]};
+  if(wd===0)return{note:WNOTE[w],t:[anki(1),T("yds","Past YDS paper, timed, 180 min",180,1,R.osym[1]),rep()]};
  }
  if(w===16){
-  if(wd===2||wd===5)return{note:WNOTE[w],t:[anki(1),T("full","Tam TOEFL denemesi; puanları → Claude",90,1,R.isa[1]),T("ana","Analiz + hata defteri",40,1),rep()]};
-  if(wd===6)return{note:"Son çıkmış YDS.",t:[anki(1),T("yds","Çıkmış YDS, 180 dk süreli",180,1,R.osym[1]),rep()]};
-  if(wd===0)return{note:"Hafif gün.",t:[anki(1),T("rev","Hata defterinin yıldızlı kuralları",30,1)]};
+  if(wd===2||wd===5)return{note:WNOTE[w],t:[anki(1),T("full","Full TOEFL practice test; send scores → Claude",90,1,R.isa[1]),T("ana","Analysis + mistake notebook",40,1),rep()]};
+  if(wd===6)return{note:"Last past YDS paper.",t:[anki(1),T("yds","Past YDS paper, timed, 180 min",180,1,R.osym[1]),rep()]};
+  if(wd===0)return{note:"Light day.",t:[anki(1),T("rev","Starred rules in your mistake notebook",30,1)]};
  }
  if(w===17){
-  if(wd>=1&&wd<=3)return{note:"Sınav haftası: TOEFL tekrarı.",t:[anki(1),T("rev","Hata defteri: yıldızlı kurallar",30,1),T("iv","4 Interview + 1 e-posta (şablon tekrar)",60,1,yt("Take an Interview")),T("ad","1 Academic Discussion → Claude",40,0,yt("Academic Discussion")),rep()]};
-  if(wd===4)return{note:"Hafif YDS.",t:[anki(1),T("yds","YDS: 20 karışık soru",40,1,R.osym[1]),rep()]};
+  if(wd>=1&&wd<=3)return{note:"Exam week: TOEFL review.",t:[anki(1),T("rev","Mistake notebook: starred rules",30,1),T("iv","4 Interview answers + 1 email (template review)",60,1,yt("Take an Interview")),T("ad","1 Academic Discussion → Claude",40,0,yt("Academic Discussion")),rep()]};
+  if(wd===4)return{note:"Light YDS day.",t:[anki(1),T("yds","YDS: 20 mixed questions",40,1,R.osym[1]),rep()]};
  }
- return{note:WNOTE[w]||"",t:[anki(1),T("yds",(YDS[w]||"YDS: karışık 20 soru"),40,1,R.osym[1]),T("raw","2 okuma parçası (TOEFL formatı)",50,1,R.isa[1]),T("iv","4 Interview veya 1 e-posta → Claude",40,0,yt("Take an Interview")),T("talk","2 Academic Talk",40,0,yt("Academic Talk")),rep()]};
+ return{note:WNOTE[w]||"",t:[anki(1),T("yds",(YDS[w]||"YDS: 20 mixed questions"),40,1,R.osym[1]),T("raw","2 reading passages (TOEFL format)",50,1,R.isa[1]),T("iv","4 Interview answers or 1 email → Claude",40,0,yt("Take an Interview")),T("talk","2 Academic Talks",40,0,yt("Academic Talk")),rep()]};
 }
 
 const DAYS=[];for(let d=new Date(START);d<=END;d=add(d,1))DAYS.push({d:new Date(d),k:key(d),...gen(d)});
 const IDX=Object.fromEntries(DAYS.map((x,i)=>[x.k,i]));
 
-const MS=[["27 Ara","Yeniden başlangıç, hafta 4 telafisi","2026-12-27"],["9 Oca","İlk kontrol · resmi ETS örnek testi","2027-01-09"],["3–11 Şub","YDS/1 başvurusu (geç: 18 Şub)","2027-02-11"],["6 Şub","Ara kontrol 2 · 9 Ocak'a göre +0,5","2027-02-06"],["8 Şub","Ramazan başlıyor","2027-02-08"],["24 Şub–4 Mar","ALES/1 başvurusu (geç: 17 Mar)","2027-03-04"],["9–11 Mar","Bayram (hafif)","2027-03-11"],["27 Mar","TOEFL iBT · TAA İzmir 10:00","2027-03-27"],["28 Mar","YDS/1","2027-03-28"],["18 Nis","ALES/1","2027-04-18"]];
+const MS=[["9 Jan","Checkpoint 1 · official ETS practice test","2027-01-09"],["3–11 Feb","YDS/1 application (late: 18 Feb)","2027-02-11"],["6 Feb","Checkpoint 2 · goal: +0.5 on 9 January","2027-02-06"],["8 Feb","Ramadan starts","2027-02-08"],["24 Feb–4 Mar","ALES/1 application (late: 17 Mar)","2027-03-04"],["6 Mar","Checkpoint 3 · goal: 4.5+ in every section","2027-03-06"],["9–11 Mar","Eid holiday (light days)","2027-03-11"],["27 Mar","TOEFL iBT · TAA İzmir 10:00","2027-03-27"],["28 Mar","YDS/1","2027-03-28"],["18 Apr","ALES/1","2027-04-18"]];
 
 let S={},db=null,cur=0,saving={};
-const LS="toefl-pano-v1";
+const LS="toefl-pano-v1",PEN=30;
 try{S=JSON.parse(localStorage.getItem(LS)||"{}")}catch(e){S={}}
 const saveLocal=()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}};
-const st=k=>S[k]||(S[k]={done:[],report:""});
+const st=k=>(S[k]||(S[k]={done:[],missed:[],report:""}),S[k].missed||(S[k].missed=[]),S[k]);
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
@@ -371,84 +376,86 @@ function stats(){
  const td=DAYS[ti]&&ti>=0?pct(DAYS[ti]):0;$("todayPct").textContent=td+"%";$("todayBar").style.width=td+"%";
  let a=0,b=0;for(let i=0;i<=ti&&i<DAYS.length;i++){const x=DAYS[i];b+=x.t.length;a+=(S[x.k]?.done||[]).filter(k=>x.t.some(t=>t.k===k)).length}
  const ap=b?Math.round(a/b*100):0;$("allPct").textContent=ap+"%";$("allBar").style.width=ap+"%";
- let xp=0;for(const x of DAYS){const d=S[x.k]?.done||[];for(const t of x.t)if(d.includes(t.k))xp+=t.m||5}
+ let xp=0;for(const x of DAYS){const d=S[x.k]?.done||[];for(const t of x.t)if(d.includes(t.k))xp+=t.m||5;else if((S[x.k]?.missed||[]).includes(t.k))xp-=PEN}
+ xp=Math.max(0,xp);
  const L=300,lv=1+Math.floor(xp/L),r=xp%L;$("lvl").textContent=lv;$("xpTxt").textContent=r+" / "+L+" XP";$("xpBar").style.width=(r/L*100)+"%";
- if(window.__lv&&lv>window.__lv)toast("SEVİYE "+lv+"!");window.__lv=lv;
+ if(window.__lv&&lv>window.__lv)toast("LEVEL "+lv+"!");window.__lv=lv;
 }
 
 function strip(){
  const tk=today();
- $("strip").innerHTML=DAYS.map((x,i)=>{const p=pct(x),past=x.k<tk;const c=["d",i===cur?"cur":"",p===100?"full":coreDone(x)?"full":p>0?"part":past?"miss":"",x.note&&/KONTROL|SINAV|YDS günü/.test(x.note)?"ev":""].join(" ");return `<button class="${c}" data-i="${i}" role="listitem" aria-label="${x.k}"><span>${GK[x.d.getDay()]}</span><b>${x.d.getDate()}</b><span>${AYL[x.d.getMonth()]}</span></button>`}).join("");
+ $("strip").innerHTML=DAYS.map((x,i)=>{const p=pct(x),past=x.k<tk;const c=["d",i===cur?"cur":"",p===100?"full":coreDone(x)?"full":p>0?"part":past?"miss":"",x.note&&/CHECKPOINT|EXAM DAY|YDS day/.test(x.note)?"ev":""].join(" ");return `<button class="${c}" data-i="${i}" role="listitem" aria-label="${x.k}"><span>${GK[x.d.getDay()]}</span><b>${x.d.getDate()}</b><span>${AYL[x.d.getMonth()]}</span></button>`}).join("");
  const el=$("strip").children[cur];el&&el.scrollIntoView({inline:"center",block:"nearest"});
 }
 
 function day(){
  const x=DAYS[cur],s=st(x.k);
- $("dTitle").textContent=`${x.d.getDate()} ${AYL[x.d.getMonth()]} ${GUN[x.d.getDay()]}`;
+ $("dTitle").textContent=`${GUN[x.d.getDay()]}, ${x.d.getDate()} ${AYL[x.d.getMonth()]}`;
  const mins=x.t.reduce((a,t)=>a+t.m,0),cm=x.t.filter(t=>t.core).reduce((a,t)=>a+t.m,0);
- $("dMeta").textContent=`Hafta ${weekOf(x.d)} · çekirdek ~${Math.round(cm/6)/10} saat · tamamı ~${Math.round(mins/6)/10} saat`;
+ $("dMeta").textContent=`Week ${weekOf(x.d)} · core ~${Math.round(cm/6)/10} h · everything ~${Math.round(mins/6)/10} h`;
  $("dNote").textContent=x.note||"";
- const row=t=>{const on=s.done.includes(t.k);return `<div class="t ${on?"dn":""}"><input type="checkbox" id="c-${x.k}-${t.k}" data-k="${t.k}" ${on?"checked":""} aria-label="${esc(t.t)}"><label class="tx" for="c-${x.k}-${t.k}">${esc(t.t)}<small>${t.m?t.m+" dk":""}${t.extra?" · "+esc(t.extra):""}</small></label><div class="acts">${t.link?`<a class="btn" href="${t.link}" target="_blank" rel="noopener">Aç</a>`:""}${t.m?`<button class="btn go" data-tm="${t.m}" data-n="${esc(t.t)}">Başlat</button>`:""}</div></div>`};
+ const can=x.k<=today();
+ const row=t=>{const on=s.done.includes(t.k),ms=!on&&s.missed.includes(t.k);return `<div class="t ${on?"dn":""} ${ms?"ko":""}"><input type="checkbox" id="c-${x.k}-${t.k}" data-k="${t.k}" ${on?"checked":""} aria-label="${esc(t.t)}"><label class="tx" for="c-${x.k}-${t.k}">${esc(t.t)}<small>${t.m?t.m+" min":""}${t.extra?" · "+esc(t.extra):""}</small>${t.link?`<a class="src" href="${t.link}" target="_blank" rel="noopener">Open resource ↗</a>`:""}</label><div class="acts">${can&&!on?`<button class="btn no" data-miss="${t.k}" aria-pressed="${ms}">${ms?"Missed · −30 XP":"Didn't do it"}</button>`:""}${t.m?`<button class="btn go" data-tm="${t.m}" data-n="${esc(t.t)}">Start</button>`:""}</div></div>`};
  const c=x.t.filter(t=>t.core),e=x.t.filter(t=>!t.core);
- $("tasks").innerHTML=`<div class="grp"><h3>Çekirdek <small>zorunlu</small></h3>${c.map(row).join("")}</div>`+(e.length?`<div class="grp"><h3>Ek <small>yaparsan 4 saate çıkarsın</small></h3>${e.map(row).join("")}</div>`:"");
+ $("tasks").innerHTML=`<div class="grp"><h3>Core <small>required</small></h3>${c.map(row).join("")}</div>`+(e.length?`<div class="grp"><h3>Extra <small>optional, bonus XP</small></h3>${e.map(row).join("")}</div>`:"");
  $("done").style.display=coreDone(x)?"block":"none";
- $("rep").value=s.report||"";$("repState").textContent=s.report?"Kayıtlı":"";
+ $("rep").value=s.report||"";$("repState").textContent=s.report?"Saved":"";
 }
 
-const Q=["İlkokuldan beri İngilizce gördün. Bu sefer farkı yaratacak şey her gün devam etmek.","27 Mart'ta o salonda bu sabahki kararını hatırlayacaksın.","Bir gün kaçırmak olur. İki gün üst üste kaçırmak alışkanlık olur.","4 saat yapamadığın gün başarısızlık değil. Sıfır saat yaptığın gün başarısızlık.","Konuşmak utandırır, sessiz kalmak puan kaybettirir.","Hata defterindeki her kural, sınavda bir soru daha demek.","Telefon başka odada, çekirdek sabah. Gerisi kolay.","Bugünkü 2 saat, mart sonundaki yarım bant."];
 
 function miles(){
  const tk=today();let nx=MS.findIndex(m=>m[2]>=tk);
  $("msList").innerHTML=MS.map((m,i)=>`<div class="ms ${m[2]<tk?"past":""} ${i===nx?"next":""}"><b>${m[0]}</b><span>${esc(m[1])}</span></div>`).join("");
  const W={};DAYS.forEach(x=>{const w=weekOf(x.d);(W[w]||(W[w]={a:0,b:0,f:x.d}));W[w].b+=x.t.length;W[w].a+=(S[x.k]?.done||[]).filter(k=>x.t.some(t=>t.k===k)).length});
- $("wkList").innerHTML=Object.entries(W).map(([w,v])=>{const p=Math.round(v.a/v.b*100);return `<div class="wk"><span>Hafta ${w} · ${v.f.getDate()} ${AYL[v.f.getMonth()]}</span><div class="bar"><i style="width:${p}%"></i></div><span>${p}%</span></div>`}).join("");
+ $("wkList").innerHTML=Object.entries(W).filter(([w])=>+w!==4).map(([w,v])=>{const p=Math.round(v.a/v.b*100);return `<div class="wk"><span>Week ${w} · ${v.f.getDate()} ${AYL[v.f.getMonth()]}</span><div class="bar"><i style="width:${p}%"></i></div><span>${p}%</span></div>`}).join("");
 }
-$("rsList").innerHTML=Object.values(R).map(r=>`<a class="r" href="${r[1]}" target="_blank" rel="noopener"><b>${esc(r[0])}</b><span>${esc(r[2])}</span></a>`).join("")+`<div class="r"><b>Reader at Work 2</b><span>Basılı kitap, hafta 6–10</span></div><div class="r"><b>Claude</b><span>"→ Claude" yazan her şeyi bu sohbete gönder</span></div>`;
+$("rsList").innerHTML=Object.values(R).map(r=>`<a class="r" href="${r[1]}" target="_blank" rel="noopener"><b>${esc(r[0])}</b><span>${esc(r[2])}</span></a>`).join("")+`<div class="r"><b>Reader at Work 2</b><span>Printed book, weeks 6–10</span></div><div class="r"><b>Claude</b><span>Send everything marked "→ Claude" to our chat</span></div>`;
 
 function nx(){
  const tk=today(),i=IDX[tk];const h=new Date().getHours();
- const g=h<12?"Günaydın Yusuf":h<18?"İyi günler Yusuf":"İyi akşamlar Yusuf";
- if(i==null){$("greet").textContent=g;$("nextCard").innerHTML=`<div><p class="eyebrow">Plan</p><h2>Plan dışı bir gün</h2></div>`;return}
- const x=DAYS[i],s=st(x.k),core=x.t.filter(t=>t.core),left=core.filter(t=>!s.done.includes(t.k));
+ const g=h<12?"Good morning, Yusuf":h<18?"Good afternoon, Yusuf":"Good evening, Yusuf";
+ if(i==null){$("greet").textContent=g;$("nextCard").innerHTML=`<div><p class="eyebrow">Plan</p><h2>This day is not in the plan</h2></div>`;return}
+ const x=DAYS[i],s=st(x.k),core=x.t.filter(t=>t.core),open=t=>!s.done.includes(t.k)&&!s.missed.includes(t.k),left=core.filter(open),miss=x.t.filter(t=>s.missed.includes(t.k)&&!s.done.includes(t.k)).length;
  const lm=left.reduce((a,t)=>a+t.m,0);
  let msg;
- if(!left.length)msg="Çekirdek tamam. Bugün kazandın; ek görev bonus.";
- else if(left.length===core.length)msg=h>=20?`Gün bitmeden sadece çekirdek: ~${lm} dk. Hemen başla, yarın değil.`:`Bugün henüz başlamadın. İlk adım 10 dakika.`;
- else msg=`Çekirdekte ${left.length} görev, ~${lm} dk kaldı. Zinciri kırma.`;
+ if(!left.length)msg=coreDone(x)?"Core complete. You won today; extra tasks are a bonus.":`${miss} missed task${miss>1?"s":""} today. Do ${miss>1?"them":"it"} now to win the XP back.`;
+ else if(left.length===core.length)msg=h>=20?`Just the core before the day ends: ~${lm} min. Start now, not tomorrow.`:`You haven't started yet. The first step is 10 minutes.`;
+ else msg=`${left.length} core task${left.length>1?"s":""} left, ~${lm} min.${core.some(t=>s.missed.includes(t.k)&&!s.done.includes(t.k))?"":" Keep the streak alive."}`;
  $("greet").textContent=g+" · "+msg;
- const t=left[0]||x.t.find(t=>!s.done.includes(t.k));
- if(!t){$("nextCard").innerHTML=`<div><p class="eyebrow">Bugün</p><h2>Her şey bitti 🎉</h2><p class="mute">Raporunu yazdıysan dinlen. Yarın aynı saatte.</p></div>`;return}
- $("nextCard").innerHTML=`<div class="nxt"><p class="eyebrow">Şimdi sıradaki${t.core?" · çekirdek":" · ek"}</p><h2>${esc(t.t)}</h2><p class="mute">${t.m?t.m+" dk":""}${t.extra?" · "+esc(t.extra):""}</p></div><div class="acts">${t.link?`<a class="btn" href="${t.link}" target="_blank" rel="noopener">Kaynağı aç</a>`:""}${t.m?`<button class="btn go big" id="nxGo">Başlat · ${t.m} dk</button>`:""}<button class="btn" id="nxDone">Bitti ✓</button></div>`;
+ const t=left[0]||x.t.find(open);
+ if(!t){$("nextCard").innerHTML=`<div><p class="eyebrow">Today</p><h2>${miss?"Nothing left in the queue":"All done 🎉"}</h2><p class="mute">${miss?"You can still tick a missed task below and remove its penalty.":"If your report is written, take a rest. Same time tomorrow."}</p></div>`;return}
+ $("nextCard").innerHTML=`<div class="nxt"><p class="eyebrow">Up next${t.core?" · core":" · extra"}</p><h2>${esc(t.t)}</h2><p class="mute">${t.m?t.m+" min":""}${t.extra?" · "+esc(t.extra):""}</p></div><div class="acts">${t.link?`<a class="btn" href="${t.link}" target="_blank" rel="noopener">Open resource</a>`:""}${t.m?`<button class="btn go big" id="nxGo">Start · ${t.m} min</button>`:""}<button class="btn" id="nxDone">Done ✓</button></div>`;
  const go=$("nxGo");if(go)go.onclick=()=>startT(t.m,t.t);
- $("nxDone").onclick=()=>{toast("+"+(t.m||5)+" XP");s.done=[...new Set([...s.done,t.k])];saveLocal();all();push(x.k)};
+ $("nxDone").onclick=()=>{toast("+"+(t.m||5)+" XP");s.done=[...new Set([...s.done,t.k])];s.u=Date.now();saveLocal();all();push(x.k)};
 }
 function all(){stats();strip();day();miles();nx()}
 
 function push(k){window.FBSYNC&&window.FBSYNC.save(k,S[k])}
-window.APP={keys:()=>Object.keys(S),get:k=>S[k],apply(k,v){S[k]={done:[...(v.done||[])],report:v.report||""}},redraw(){saveLocal();const act=document.activeElement&&document.activeElement.id==="rep";stats();strip();miles();nx();if(!act)day()}};
+window.APP={keys:()=>Object.keys(S),get:k=>S[k],apply(k,v){S[k]={done:[...(v.done||[])],missed:[...(v.missed||[])],report:v.report||"",u:v.updated||v.u}},redraw(){saveLocal();const act=document.activeElement&&document.activeElement.id==="rep";stats();strip();miles();nx();if(!act)day()}};
 
-$("tasks").addEventListener("change",e=>{const k=e.target.dataset.k;if(!k)return;const x=DAYS[cur],s=st(x.k);if(e.target.checked){const tt=x.t.find(t=>t.k===k);toast("+"+((tt&&tt.m)||5)+" XP")}s.done=e.target.checked?[...new Set([...s.done,k])]:s.done.filter(v=>v!==k);saveLocal();all();push(x.k)});
+$("tasks").addEventListener("change",e=>{const k=e.target.dataset.k;if(!k)return;const x=DAYS[cur],s=st(x.k);if(e.target.checked){const tt=x.t.find(t=>t.k===k);toast("+"+((tt&&tt.m)||5)+" XP")}s.done=e.target.checked?[...new Set([...s.done,k])]:s.done.filter(v=>v!==k);s.missed=s.missed.filter(v=>v!==k);s.u=Date.now();saveLocal();all();push(x.k)});
 $("strip").addEventListener("click",e=>{const b=e.target.closest("[data-i]");if(b){cur=+b.dataset.i;all()}});
 $("prev").onclick=()=>{if(cur>0){cur--;all()}};
 $("next").onclick=()=>{if(cur<DAYS.length-1){cur++;all()}};
 $("goToday").onclick=()=>{cur=Math.max(0,IDX[today()]??0);all()};
 addEventListener("keydown",e=>{if(e.target.matches("textarea,input"))return;if(e.key==="ArrowLeft")$("prev").click();if(e.key==="ArrowRight")$("next").click()});
-$("saveRep").onclick=()=>{const x=DAYS[cur],s=st(x.k);s.report=$("rep").value.trim();saveLocal();$("repState").textContent="Kayıtlı";push(x.k)};
+$("saveRep").onclick=()=>{const x=DAYS[cur],s=st(x.k);s.report=$("rep").value.trim();s.u=Date.now();saveLocal();$("repState").textContent="Saved";push(x.k)};
 
 let tm=null,left=0,paused=false,ac=null;
 const fmt=n=>pad(Math.floor(n/60))+":"+pad(n%60);
 function beep(){try{if(!ac)return;const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=880;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.2,ac.currentTime);o.start();o.stop(ac.currentTime+.8)}catch(e){}}
-$("start10").onclick=()=>{const x=DAYS[cur],s=st(x.k),t=x.t.find(t=>t.core&&t.m&&!s.done.includes(t.k))||x.t.find(t=>t.m&&!s.done.includes(t.k));startT(10,t?"10 dk: "+t.t:"10 dk: tekrar")};
+$("start10").onclick=()=>{const x=DAYS[cur],s=st(x.k),t=x.t.find(t=>t.core&&t.m&&!s.done.includes(t.k))||x.t.find(t=>t.m&&!s.done.includes(t.k));startT(10,t?"10 min: "+t.t:"10 min: review")};
+$("tasks").addEventListener("click",e=>{const b=e.target.closest("[data-miss]");if(!b)return;const k=b.dataset.miss,x=DAYS[cur],s=st(x.k),was=s.missed.includes(k);s.missed=was?s.missed.filter(v=>v!==k):[...s.missed,k];s.u=Date.now();toast(was?"PENALTY REMOVED":"-"+PEN+" XP");saveLocal();all();push(x.k)});
 $("tasks").addEventListener("click",e=>{const b=e.target.closest("[data-tm]");if(b)startT(+b.dataset.tm,b.dataset.n)});
-function startT(min,name){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)()}catch(x){}left=min*60;paused=false;$("tName").textContent=name;$("tPause").textContent="Duraklat";$("timer").style.display="block";$("tClock").textContent=fmt(left);clearInterval(tm);tm=setInterval(()=>{if(paused)return;left--;$("tClock").textContent=fmt(Math.max(0,left));if(left<=0){clearInterval(tm);$("tName").textContent="Süre doldu — görevi işaretle!";beep()}},1000)}
-$("tPause").onclick=()=>{paused=!paused;$("tPause").textContent=paused?"Devam":"Duraklat"};
+function startT(min,name){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)()}catch(x){}left=min*60;paused=false;$("tName").textContent=name;$("tPause").textContent="Pause";$("timer").style.display="block";$("tClock").textContent=fmt(left);clearInterval(tm);tm=setInterval(()=>{if(paused)return;left--;$("tClock").textContent=fmt(Math.max(0,left));if(left<=0){clearInterval(tm);$("tName").textContent="Time is up. Tick the task!";beep()}},1000)}
+$("tPause").onclick=()=>{paused=!paused;$("tPause").textContent=paused?"Resume":"Pause"};
 $("tStop").onclick=()=>{clearInterval(tm);$("timer").style.display="none"};
 
 cur=Math.max(0,IDX[today()]??(today()>DAYS[DAYS.length-1].k?DAYS.length-1:0));
 all();
-$("copyRep").onclick=async()=>{const x=DAYS[cur],t=`Akşam raporu ${x.k}\nYapılan: ${x.t.filter(t=>st(x.k).done.includes(t.k)).map(t=>t.t).join("; ")||"-"}\nYapılmayan: ${x.t.filter(t=>!st(x.k).done.includes(t.k)).map(t=>t.t).join("; ")||"-"}\n\n${$("rep").value.trim()}`;try{await navigator.clipboard.writeText(t);$("repState").textContent="Kopyalandı, Claude'a yapıştır"}catch(e){$("rep").value=t;$("rep").select();$("repState").textContent="Seçili metni kopyala"}};
-$("exp").onclick=()=>{const b=new Blob([JSON.stringify({v:1,at:new Date().toISOString(),S},null,1)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="toefl-ilerleme-"+today()+".json";document.body.appendChild(a);a.click();a.remove();$("ioState").textContent="İndirildi"};
-$("imp").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text()).S||{};for(const k in d){const a=st(k),b=d[k];a.done=[...new Set([...a.done,...(b.done||[])])];if(b.report&&(!a.report||b.report.length>a.report.length))a.report=b.report}saveLocal();all();$("ioState").textContent="Yüklendi ve birleştirildi"}catch(x){$("ioState").textContent="Dosya okunamadı"}e.target.value=""};
+$("copyRep").onclick=async()=>{const x=DAYS[cur],t=`Evening report ${x.k}\nDone: ${x.t.filter(t=>st(x.k).done.includes(t.k)).map(t=>t.t).join("; ")||"-"}\nNot done: ${x.t.filter(t=>!st(x.k).done.includes(t.k)).map(t=>t.t).join("; ")||"-"}\n\n${$("rep").value.trim()}`;try{await navigator.clipboard.writeText(t);$("repState").textContent="Copied, paste it to Claude"}catch(e){$("rep").value=t;$("rep").select();$("repState").textContent="Copy the selected text"}};
+$("exp").onclick=()=>{const b=new Blob([JSON.stringify({v:1,at:new Date().toISOString(),S},null,1)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="toefl-progress-"+today()+".json";document.body.appendChild(a);a.click();a.remove();$("ioState").textContent="Downloaded"};
+$("imp").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text()).S||{};for(const k in d){const a=st(k),b=d[k];a.done=[...new Set([...a.done,...(b.done||[])])];a.missed=[...new Set([...a.missed,...(b.missed||[])])].filter(v=>!a.done.includes(v));a.u=Date.now();if(b.report&&(!a.report||b.report.length>a.report.length))a.report=b.report}saveLocal();all();$("ioState").textContent="Uploaded and merged"}catch(x){$("ioState").textContent="Could not read the file"}e.target.value=""};
 }
 </script>
 <script type="module">
@@ -473,34 +480,36 @@ try{
  btn.onclick=async()=>{
   if(auth.currentUser){if(confirmOut())await signOut(auth);return}
   const p=new GoogleAuthProvider();
-  try{await signInWithPopup(auth,p)}catch(e){if(/popup/.test(e.code||""))await signInWithRedirect(auth,p);else sync.textContent="Giriş yapılamadı: "+(e.code||e.message)}
+  try{await signInWithPopup(auth,p)}catch(e){if(/popup/.test(e.code||""))await signInWithRedirect(auth,p);else sync.textContent="Sign-in failed: "+(e.code||e.message)}
  };
- function confirmOut(){if(btn.dataset.armed){delete btn.dataset.armed;return true}btn.dataset.armed=1;btn.textContent="Çıkmak için tekrar bas";setTimeout(()=>{delete btn.dataset.armed;if(auth.currentUser)btn.textContent="Çıkış"},3000);return false}
+ function confirmOut(){if(btn.dataset.armed){delete btn.dataset.armed;return true}btn.dataset.armed=1;btn.textContent="Press again to sign out";setTimeout(()=>{delete btn.dataset.armed;if(auth.currentUser)btn.textContent="Sign out"},3000);return false}
  onAuthStateChanged(auth,u=>{
   unsub&&unsub();unsub=null;window.FBSYNC=null;
-  if(!u){btn.textContent="Google ile giriş";btn.classList.add("go");av.style.display="none";sync.textContent="Sadece bu cihazda";$("claudeLink").hidden=true;$("copyLink").hidden=true;$("claudeTxt").textContent="Giriş yapınca burada Claude'a vereceğin okuma bağlantısı çıkar.";return}
-  btn.textContent="Çıkış";btn.classList.remove("go");
+  if(!u){btn.textContent="Sign in with Google";btn.classList.add("go");av.style.display="none";sync.textContent="Only on this device";$("claudeLink").hidden=true;$("copyLink").hidden=true;$("claudeTxt").textContent="Sign in to see the read link you can give to Claude.";return}
+  btn.textContent="Sign out";btn.classList.remove("go");
   if(u.photoURL){av.src=u.photoURL;av.style.display="block"}
-  sync.textContent="Eşitleniyor…";
+  sync.textContent="Syncing…";
   const link=`https://firestore.googleapis.com/v1/projects/${firebaseConfig.projectId}/databases/(default)/documents/users/${u.uid}/days?pageSize=300`;
   $("claudeLink").textContent=link;$("claudeLink").hidden=false;$("copyLink").hidden=false;
-  $("claudeTxt").textContent="Bu bağlantıyı bir kez Claude sohbetine yapıştır. Claude işaretlerini ve raporlarını buradan okur.";
-  $("copyLink").onclick=async()=>{try{await navigator.clipboard.writeText(link);$("copyLink").textContent="Kopyalandı ✓"}catch(e){}};
+  $("claudeTxt").textContent="Paste this link into your Claude chat once. Claude reads your ticks and reports from here.";
+  $("copyLink").onclick=async()=>{try{await navigator.clipboard.writeText(link);$("copyLink").textContent="Copied ✓"}catch(e){}};
   const col=collection(db,"users",u.uid,"days");
-  window.FBSYNC={save:(k,v)=>setDoc(doc(col,k),{done:v.done,report:v.report||"",updated:Date.now()}).catch(e=>sync.textContent="Kaydedilemedi: "+e.code)};
+  window.FBSYNC={save:(k,v)=>setDoc(doc(col,k),{done:v.done,missed:v.missed||[],report:v.report||"",updated:v.u||Date.now()}).catch(e=>sync.textContent="Could not save: "+e.code)};
   let first=true;
   unsub=onSnapshot(col,{includeMetadataChanges:true},q=>{
    const remote={};q.forEach(d=>remote[d.id]=d.data());
    if(first&&!q.metadata.fromCache){first=false;
-    for(const k of APP.keys()){const l=APP.get(k),r=remote[k]||{done:[],report:""};
-     const done=[...new Set([...(r.done||[]),...l.done])],report=(r.report||"").length>=(l.report||"").length?(r.report||""):l.report;
-     if(done.length!==(r.done||[]).length||report!==(r.report||"")){remote[k]={done,report};window.FBSYNC.save(k,{done,report})}}
+    for(const k of APP.keys()){const l=APP.get(k),r=remote[k];
+     if(!l.done.length&&!(l.missed||[]).length&&!l.report)if(!l.u)continue;
+     if(r&&l.u){if(l.u<=(r.updated||0))continue;remote[k]={...l,updated:l.u};window.FBSYNC.save(k,l);continue}
+     const R=r||{done:[],report:""},done=[...new Set([...(R.done||[]),...l.done])],missed=[...new Set([...(R.missed||[]),...(l.missed||[])])].filter(v=>!done.includes(v)),report=(R.report||"").length>=(l.report||"").length?(R.report||""):l.report;
+     if(!r||done.length!==(R.done||[]).length||report!==(R.report||"")){const v={done,missed,report,u:Date.now()};remote[k]={...v,updated:v.u};window.FBSYNC.save(k,v)}}
    }
    if(!first||!q.metadata.fromCache){for(const k in remote)APP.apply(k,remote[k]);APP.redraw()}
-   sync.textContent=q.metadata.fromCache?"Çevrimdışı · sonra gönderilecek":q.metadata.hasPendingWrites?"Kaydediliyor…":"Eşitlendi ✓";
-  },e=>sync.textContent="Eşitleme hatası: "+e.code);
+   sync.textContent=q.metadata.fromCache?"Offline · will send later":q.metadata.hasPendingWrites?"Saving…":"Synced ✓";
+  },e=>sync.textContent="Sync error: "+e.code);
  });
-}catch(e){$("sync").textContent="Firebase yüklenemedi · bu cihazda"}
+}catch(e){$("sync").textContent="Firebase did not load · saving on this device"}
 </script>
 </body>
 </html>
