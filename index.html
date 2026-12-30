@@ -7,17 +7,17 @@
 <meta name="theme-color" content="#f3ead6" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1e1c30" media="(prefers-color-scheme: dark)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Pixelify+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Pixelify+Sans:wght@600;700&family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#f3ead6,#1e1c30);--card:light-dark(#fffaf0,#2a2843);--sunk:light-dark(#ebe0c8,#232138);
 --ink:light-dark(#241d35,#f1ebdc);--mute:light-dark(#584f63,#bdb6cc);--edge:light-dark(#2d2540,#0f0e1a);
 --grn:light-dark(#3f9b5c,#6cc98a);--ongrn:light-dark(#fffaf0,#14261b);--grnsoft:light-dark(#d9ecd5,#24402f);
 --ylw:light-dark(#e8b33c,#f0c75e);--ylwsoft:light-dark(#f8e7b8,#3d3420);--red:light-dark(#cf5a5a,#e98080);--blu:light-dark(#4f68c9,#8ea0f0);
---px:3px;--pf:"Press Start 2P",ui-monospace,monospace;--bf:"Pixelify Sans",ui-monospace,monospace}
+--px:3px;--pf:"Press Start 2P",ui-monospace,monospace;--hf:"Pixelify Sans",ui-monospace,monospace;--bf:"Atkinson Hyperlegible Next",system-ui,"Segoe UI",Roboto,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:500 19px/1.6 var(--bf);letter-spacing:.015em;text-rendering:optimizeLegibility;overflow-x:clip;padding-bottom:120px;
+body{background:var(--bg);color:var(--ink);font:400 18px/1.6 var(--bf);text-rendering:optimizeLegibility;overflow-x:clip;padding-bottom:120px;
 background-image:radial-gradient(color-mix(in srgb,var(--ink) 4%,transparent) 1px,transparent 1.2px);background-size:12px 12px}
 h1,h2,h3{margin:0;font-weight:700;line-height:1.25}
 a{color:inherit}button{font:inherit;cursor:pointer;color:inherit}
@@ -34,8 +34,8 @@ a{color:inherit}button{font:inherit;cursor:pointer;color:inherit}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 :focus-visible{outline:3px dashed var(--blu);outline-offset:3px}
 .sec{margin-top:30px}
-.sec>h2{font:700 24px var(--bf);letter-spacing:.04em;text-transform:uppercase;margin-bottom:16px}
-.ttl{font:700 21px var(--bf);letter-spacing:.04em;text-transform:uppercase;margin:0 0 12px;line-height:1.3}
+.sec>h2{font:700 28px var(--hf);letter-spacing:.02em;margin-bottom:16px}
+.ttl{font:700 26px var(--hf);letter-spacing:.02em;margin:0 0 12px;line-height:1.3}
 .bar{height:14px;border:var(--px) solid var(--edge);background:var(--sunk);margin-top:10px}
 .bar i{display:block;height:100%;width:0;background:var(--grn);background-image:repeating-linear-gradient(90deg,transparent 0 9px,color-mix(in srgb,var(--edge) 25%,transparent) 9px 11px);transition:width .4s steps(8)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -45,11 +45,11 @@ a{color:inherit}button{font:inherit;cursor:pointer;color:inherit}
 .tb{display:flex;align-items:center;gap:12px;height:62px}
 .brand{display:flex;align-items:center;gap:12px;flex:1}
 .logo{width:34px;height:34px;background:var(--grn);color:var(--ongrn);border:var(--px) solid var(--edge);display:grid;place-items:center;font:400 13px var(--pf)}
-.brand b{font:700 20px var(--bf);letter-spacing:.06em}
-.brand .mute{font-size:15px}
+.brand b{font:700 24px var(--hf);letter-spacing:.06em}
+.brand .mute{font-size:16px}
 @media(max-width:600px){.brand .mute{display:none}}
 .acct{display:flex;align-items:center;gap:10px}
-#sync{font-size:15px;color:var(--mute);max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#sync{font-size:16px;color:var(--mute);max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media(max-width:720px){#sync{display:none}}
 #avatar{width:34px;height:34px;border:var(--px) solid var(--edge);display:none;object-fit:cover;image-rendering:pixelated}
 
@@ -73,7 +73,7 @@ a{color:inherit}button{font:inherit;cursor:pointer;color:inherit}
 .quest{background:var(--ylwsoft)}
 #nextCard{display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 #nextCard .nxt{flex:1;min-width:260px}
-#nextCard .eyebrow{font:700 15px var(--bf);letter-spacing:.05em;text-transform:uppercase;color:#2d2540;background:var(--ylw);border:var(--px) solid var(--edge);display:inline-block;padding:6px 8px;margin:0 0 12px}
+#nextCard .eyebrow{font:700 16px var(--bf);color:#2d2540;background:var(--ylw);border:var(--px) solid var(--edge);display:inline-block;padding:6px 8px;margin:0 0 12px}
 #nextCard h2{font-size:clamp(21px,2.6vw,27px);font-weight:600}
 #nextCard p.mute{margin:6px 0 0;font-size:16px}
 .alt{margin-top:14px;padding-top:12px;border-top:var(--px) dashed color-mix(in srgb,var(--edge) 35%,transparent);font-size:16px;color:var(--mute)}
@@ -85,7 +85,7 @@ a{color:inherit}button{font:inherit;cursor:pointer;color:inherit}
 .nb:active{transform:translate(3px,3px);box-shadow:none}
 #strip{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;flex:1;padding:3px 6px 8px 3px;scrollbar-width:none}
 #strip::-webkit-scrollbar{display:none}
-.d{flex:none;scroll-snap-align:center;width:54px;height:64px;border:var(--px) solid var(--edge);background:var(--card);display:grid;place-items:center;font:600 14px/1.05 var(--bf);padding:4px;color:var(--mute);position:relative}
+.d{flex:none;scroll-snap-align:center;width:56px;height:76px;align-content:center;gap:3px;border:var(--px) solid var(--edge);background:var(--card);display:grid;place-items:center;font:500 15px/1.05 var(--bf);padding:4px;color:var(--mute);position:relative}
 .d b{font:700 20px var(--bf);color:var(--ink)}
 .d.cur{background:var(--ink);color:var(--bg);box-shadow:3px 3px 0 var(--grn)}
 .d.cur b{color:var(--bg)}
@@ -98,13 +98,13 @@ a{color:inherit}button{font:inherit;cursor:pointer;color:inherit}
 /* day */
 .day{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:22px;margin-top:22px;align-items:start}
 @media(max-width:920px){.day{grid-template-columns:minmax(0,1fr)}}
-#dTitle{font:700 clamp(24px,2.8vw,30px)/1.2 var(--bf);letter-spacing:.02em}
+#dTitle{font:700 clamp(26px,3vw,32px)/1.2 var(--bf)}
 #dMeta{color:var(--mute);margin:8px 0 0;font-size:16px}
 #dNote{background:var(--ylwsoft);border:var(--px) solid var(--edge);padding:10px 14px;margin:14px 0 0;font-size:17px}
 #dNote:empty{display:none}
 .grp{margin-top:22px}
-.grp h3{font:700 17px var(--bf);letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px;display:flex;justify-content:space-between;gap:8px;align-items:center}
-.grp h3 small{font:500 15px var(--bf);color:var(--mute)}
+.grp h3{font:700 19px var(--bf);margin-bottom:6px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.grp h3 small{font:400 16px var(--bf);color:var(--mute)}
 .t{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 0;border-top:var(--px) dashed color-mix(in srgb,var(--edge) 25%,transparent)}
 .t input{appearance:none;width:30px;height:30px;margin:8px;border:var(--px) solid var(--edge);background:var(--card);box-shadow:2px 2px 0 var(--edge);display:grid;place-items:center;cursor:pointer}
 .t input:hover{background:var(--grnsoft)}
@@ -116,9 +116,9 @@ a{color:inherit}button{font:inherit;cursor:pointer;color:inherit}
 .acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 .acts .btn{min-height:40px;font-size:16px}
 #done{display:none;margin-top:18px;background:var(--grnsoft);border:var(--px) solid var(--edge);padding:14px 16px;font-size:18px;font-weight:600}
-#rep{width:100%;min-height:170px;font:17px/1.5 var(--bf);padding:12px 14px;border:var(--px) solid var(--edge);background:var(--sunk);color:var(--ink);resize:vertical}
+#rep{width:100%;min-height:170px;font:18px/1.6 var(--bf);padding:12px 14px;border:var(--px) solid var(--edge);background:var(--sunk);color:var(--ink);resize:vertical}
 #rep:focus{outline:none;background:var(--card)}
-#repState{font-size:15px;color:var(--mute)}
+#repState{font-size:16px;color:var(--mute)}
 
 /* lists */
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
@@ -126,7 +126,7 @@ a{color:inherit}button{font:inherit;cursor:pointer;color:inherit}
 .ms{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;padding:9px 0;border-top:var(--px) dashed color-mix(in srgb,var(--edge) 22%,transparent);font-size:17px}
 .ms:first-child{border-top:0}
 .ms b{font-weight:600}
-.ms.past{opacity:.45}
+.ms.past{opacity:.7}
 .ms.next{background:var(--ylwsoft);margin-inline:-8px;padding-inline:8px}
 .wk{display:grid;grid-template-columns:130px minmax(0,1fr) 48px;gap:10px;align-items:center;font-size:16px;margin:6px 0;color:var(--mute)}
 .wk .bar{margin:0;height:12px}
@@ -137,7 +137,7 @@ a.r:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--edge)}
 .r b{display:block;font-weight:600;font-size:18px}
 .r span{color:var(--mute);font-size:16px}
 #claudeBox code{display:block;margin:10px 0;padding:10px 12px;border:var(--px) solid var(--edge);background:var(--sunk);font:13px ui-monospace,monospace;word-break:break-all}
-details.card summary{cursor:pointer;font:700 19px var(--bf);letter-spacing:.04em;list-style:none}
+details.card summary{cursor:pointer;font:700 19px var(--bf);list-style:none}
 details.card summary::-webkit-details-marker{display:none}
 details.card summary::before{content:"▶ ";}
 details[open].card summary::before{content:"▼ "}
@@ -199,7 +199,7 @@ details[open].card summary::before{content:"▼ "}
       <div id="done">★ Çekirdek tamam! Zincir sağlam. Ek görevler bonus XP.</div>
     </section>
     <aside class="card">
-      <h3 class="ttl">AKŞAM RAPORU</h3>
+      <h3 class="ttl">Akşam raporu</h3>
       <p class="mute" style="margin:0 0 10px;font-size:16px">3–5 cümle, İngilizce: ne yaptın, ne zordu, ne öğrendin.</p>
       <textarea id="rep" placeholder="Today I studied…"></textarea>
       <div class="row" style="margin-top:12px"><button class="btn go" id="saveRep">Kaydet</button><button class="btn" id="copyRep">Kopyala</button><span id="repState"></span></div>
@@ -207,26 +207,26 @@ details[open].card summary::before{content:"▼ "}
   </div>
 
   <section class="sec two">
-    <div class="card"><h2 class="ttl">KİLOMETRE TAŞLARI</h2><div id="msList"></div></div>
-    <div class="card"><h2 class="ttl">HAFTALAR</h2><div id="wkList"></div></div>
+    <div class="card"><h2 class="ttl">Kilometre taşları</h2><div id="msList"></div></div>
+    <div class="card"><h2 class="ttl">Haftalar</h2><div id="wkList"></div></div>
   </section>
 
   <section class="sec">
-    <h2>KAYNAKLAR</h2>
+    <h2>Kaynaklar</h2>
     <div class="rs" id="rsList"></div>
   </section>
 
   <section class="sec two">
     <details class="card" id="claudeBox">
-      <summary>CLAUDE BAĞLANTISI</summary>
+      <summary>Claude bağlantısı</summary>
       <p class="mute" style="margin:12px 0 0;font-size:16px" id="claudeTxt">Giriş yapınca burada Claude'a vereceğin okuma bağlantısı çıkar.</p>
       <code id="claudeLink" hidden></code>
       <div class="row"><button class="btn" id="copyLink" hidden>Bağlantıyı kopyala</button></div>
     </details>
     <details class="card">
-      <summary>YEDEK</summary>
+      <summary>Yedek</summary>
       <p class="mute" style="margin:12px 0;font-size:16px">Girişliyken PC ve tablet kendiliğinden eşitlenir. Bunlar sadece yedek için.</p>
-      <div class="row"><button class="btn" id="exp">İlerlemeyi indir</button><label class="btn" for="imp">Yükle</label><input type="file" id="imp" accept=".json,application/json" hidden><span id="ioState" style="font-size:15px;color:var(--mute)"></span></div>
+      <div class="row"><button class="btn" id="exp">İlerlemeyi indir</button><label class="btn" for="imp">Yükle</label><input type="file" id="imp" accept=".json,application/json" hidden><span id="ioState" style="font-size:16px;color:var(--mute)"></span></div>
     </details>
   </section>
 </div>
