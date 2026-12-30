@@ -271,6 +271,7 @@ const R={
  raw1:["Reader at Work 1","https://fliphtml5.com/lerue/gsub/Reader_at_Work_1/","204 passages, study them TOEFL style"],
  tst:["TST Prep (YouTube)","https://www.youtube.com/results?search_query=TST+Prep+TOEFL+2026","Strategies for each task"],
  isa:["English with Isa","https://share.google/rOxZWc0gHpXTOWW3X","12 practice sets in the 2026 format"],
+ gab:["Gabble","https://gabble.ai/","AI feedback for Speaking + Writing, 10 mock tests (pack ends 1 March)"],
  tres:["TOEFL Resources","https://www.toeflresources.com/","Writing and Speaking templates"],
  ets:["ETS TOEFL","https://www.ets.org/toefl.html","Official practice test and information"],
  walker:["Dr. Walker English","https://www.youtube.com/@DrWalkerEnglish","C1 vocabulary and style (after February)"],
@@ -373,10 +374,21 @@ function gen(d){
  return{note:WNOTE[w]||"",t:[anki(1),T("yds",(YDS[w]||"YDS: 20 mixed questions"),40,1,R.osym[1]),T("raw","2 reading passages (TOEFL format)",50,1,R.isa[1]),T("iv","4 Interview answers or 1 email → Claude",40,0,yt("Take an Interview")),T("talk","2 Academic Talks",40,0,yt("Academic Talk")),rep()]};
 }
 
-const DAYS=[];for(let d=new Date(START);d<=END;d=add(d,1))DAYS.push({d:new Date(d),k:key(d),...gen(d)});
+// Gabble pack: 30 Dec 2026 - 28 Feb 2027. Speaking and writing tasks move there; 5 full mocks are fixed.
+const GMOCK={"2027-01-16":1,"2027-01-23":2,"2027-01-30":3,"2027-02-06":4,"2027-02-20":5};
+function gabble(k,o){
+ if(k<"2026-12-30"||k>"2027-02-28")return o;
+ const t=o.t.map(t=>{
+  if(GMOCK[k]&&(t.k==="mini"||t.k==="full"))return{...t,t:(k>="2027-02-08"?"After iftar: ":"")+`Gabble mock test ${GMOCK[k]} of 10, full and timed`+(t.k==="mini"?" + mistake analysis":"")+"; send scores → Claude",link:R.gab[1]};
+  if(k==="2027-02-13"&&t.k==="mini")return{...t,t:"On Gabble · "+t.t,link:R.gab[1]};
+  if(["em","wr","ad","bas","iv","xw","xs"].includes(t.k))return{...t,t:"On Gabble · "+t.t,link:R.gab[1]};
+  return t});
+ return{...o,t};
+}
+const DAYS=[];for(let d=new Date(START);d<=END;d=add(d,1))DAYS.push({d:new Date(d),k:key(d),...gabble(key(d),gen(d))});
 const IDX=Object.fromEntries(DAYS.map((x,i)=>[x.k,i]));
 
-const MS=[["9 Jan","Checkpoint 1 · official ETS practice test","2027-01-09"],["3–11 Feb","YDS/1 application (late: 18 Feb)","2027-02-11"],["6 Feb","Checkpoint 2 · goal: +0.5 on 9 January","2027-02-06"],["8 Feb","Ramadan starts","2027-02-08"],["24 Feb–4 Mar","ALES/1 application (late: 17 Mar)","2027-03-04"],["6 Mar","Checkpoint 3 · goal: 4.5+ in every section","2027-03-06"],["9–11 Mar","Eid holiday (light days)","2027-03-11"],["27 Mar","TOEFL iBT · TAA İzmir 10:00","2027-03-27"],["28 Mar","YDS/1","2027-03-28"],["18 Apr","ALES/1","2027-04-18"]];
+const MS=[["9 Jan","Checkpoint 1 · official ETS practice test","2027-01-09"],["3–11 Feb","YDS/1 application (late: 18 Feb)","2027-02-11"],["6 Feb","Checkpoint 2 · goal: +0.5 on 9 January","2027-02-06"],["8 Feb","Ramadan starts","2027-02-08"],["1 Mar","Gabble pack ends · decide whether to renew","2027-03-01"],["24 Feb–4 Mar","ALES/1 application (late: 17 Mar)","2027-03-04"],["6 Mar","Checkpoint 3 · goal: 4.5+ in every section","2027-03-06"],["9–11 Mar","Eid holiday (light days)","2027-03-11"],["27 Mar","TOEFL iBT · TAA İzmir 10:00","2027-03-27"],["28 Mar","YDS/1","2027-03-28"],["18 Apr","ALES/1","2027-04-18"]];
 
 let S={},db=null,cur=0,saving={};
 const LS="toefl-pano-v1",PEN=30;
