@@ -67,6 +67,8 @@ a{color:inherit}button{font:inherit;cursor:pointer;color:inherit}
 .stat .v{font:400 22px/1.2 var(--pf);margin-top:6px}
 .lv .v{color:var(--blu)}
 .lv .bar i{background-color:var(--blu)}
+.lv.debt .v,.lv.debt #xpTxt{color:var(--red)}
+.lv.debt .bar i{background-color:var(--red)}
 .fire .v{color:var(--red)}
 
 /* next */
@@ -377,9 +379,8 @@ function stats(){
  let a=0,b=0;for(let i=0;i<=ti&&i<DAYS.length;i++){const x=DAYS[i];b+=x.t.length;a+=(S[x.k]?.done||[]).filter(k=>x.t.some(t=>t.k===k)).length}
  const ap=b?Math.round(a/b*100):0;$("allPct").textContent=ap+"%";$("allBar").style.width=ap+"%";
  let xp=0;for(const x of DAYS){const d=S[x.k]?.done||[];for(const t of x.t)if(d.includes(t.k))xp+=t.m||5;else if((S[x.k]?.missed||[]).includes(t.k))xp-=PEN}
- xp=Math.max(0,xp);
- const L=300,lv=1+Math.floor(xp/L),r=xp%L;$("lvl").textContent=lv;$("xpTxt").textContent=r+" / "+L+" XP";$("xpBar").style.width=(r/L*100)+"%";
- if(window.__lv&&lv>window.__lv)toast("LEVEL "+lv+"!");window.__lv=lv;
+ const L=300,lv=1+Math.floor(xp/L),neg=xp<0,r=neg?Math.min(-xp,L):xp%L;$("lvl").textContent=String(lv).replace("-","−");$("xpTxt").textContent=neg?"−"+(-xp)+" XP · in debt":r+" / "+L+" XP";$("xpBar").style.width=(r/L*100)+"%";$("xpBar").closest(".stat").classList.toggle("debt",neg);
+ if(window.__lv!=null&&lv>window.__lv&&lv>1)toast("LEVEL "+lv+"!");window.__lv=lv;
 }
 
 function strip(){
